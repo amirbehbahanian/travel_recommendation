@@ -1,0 +1,26 @@
+[project]
+name = "trip-agent"
+version = "0.1.0"
+description = "Single-turn Trip Idea agent: natural-language travel request in, structured suggestion out."
+authors = [
+    { name = "Amir", email = "amir.behbahanian@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.16.0",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+]
+
+[project.scripts]
+trip-idea = "trip_agent.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.9.5,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "matplotlib>=3.11.2",
+    "pytest>=9.2.0",
+]

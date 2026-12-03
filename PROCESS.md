@@ -1,0 +1,71 @@
+# PROCESS
+
+> **DRAFT. Edit into your own words before submitting.** Claude Code drafted this from the session transcript. Every `[YOU: ...]` marker needs your input. The facts below are what happened; the opinions need to be yours.
+
+Tool: Claude Code (VS Code extension), one session. Transcript: `transcript.md` (exported with `/export`).
+Time spent: `[YOU: fill in, plus where the time went if over 2h]`
+
+## Annotated highlights
+
+### 1. Checking my reading of the brief
+- **What I was trying to do:** I asked Claude to read the assignment page and confirm my understanding: a recommender that asks follow-up questions when info is missing, then plans.
+- **What came back:** The first fetch got an empty page (the page is rendered by JavaScript), so it re-read it through the browser. It then pushed back: the brief says **single-turn, no multi-turn conversation**, so "ask follow-ups, then plan" doesn't fit.
+- **What I kept:** The correction. "Asking" became a response type (`needs_clarification`), not a dialogue. `[YOU: did this change anything you had planned?]`
+
+### 2. My architecture proposal and the critique
+- **What I was trying to do:** I proposed a design: mock flight/train/hotel prices with seasonality plus random jumps; a search tool running 5 keyword combinations × top 5 results; then shortlist 3 → price → a Lagrange-multiplier optimization for the top 10 → the 3 most varied.
+- **What came back:** Claude said what was missing from the requirements (eval harness, typed schema, provider docs) and flagged problems in the design:
+  - search results may name cities the mocks can't price
+  - Lagrange multipliers are overkill for a few dozen yes/no choices
+  - "top 10 → 3 most varied" may add nothing with only 3 cities
+  - cost alone ignores "nice hotel" and vibe
+- **What I kept or changed:**
+  - **Cities outside the catalog:** I decided to return `not_covered` immediately. The model had suggested mapping them to supported cities.
+  - **Lagrange:** I pushed back that you can solve a smooth version and round, but accepted brute force once it was clear there are only ~100–1,200 combinations.
+  - **"Top 10 → 3 most varied":** I didn't accept Claude's claim without proof and made it an experiment in the eval.
+  - **Cost-only objective:** I agreed and extended it: the user's own goals (price/comfort/vibe/time weights) are pulled out by the LLM.
+
+### 3. Price model: "is there a model I can use?"
+- **What I was trying to do:** find an existing flight/hotel price model and add random jumps to it.
+- **What came back:** No public global model exists (only small datasets). It proposed a simple model instead: base by distance (or city cost) × seasonal cosine × holiday bumps × noise × jumps that fade over time, all with fixed seeds. It shared the design before building it, as I had asked.
+- **What I kept:** The design, plus the fixed seeds so eval scores don't jump between runs. I reviewed the one-year plot ([docs/price_model_sanity.png](docs/price_model_sanity.png)). The spot checks caught two bugs that were fixed: Lisbon→Porto showed a 1-stop flight, and NYC→Boston train fares were too high. `[YOU: anything you checked by hand?]`
+
+### 4. Brave vs. Claude search
+- **What I was trying to do:** use Brave search (what I believed Claude uses), then asked whether we could instead call the Claude Code program and use its search tool.
+- **What came back:** Calling Claude Code from the agent would require reviewers to have Claude Code installed and signed in, and would be slow and fragile. Better option: the API's built-in `web_search` tool, which uses the same key.
+- **What I kept:** Claude's built-in web search, with a disk cache so evals repeat.
+
+### 5. "Have a utils folder and avoid writing reusable code twice" (mid-task correction)
+- **What I was trying to do:** keep the code easy to maintain while it was being written.
+- **What came back:** Seeding, seasonality/jumps, distance and dates went into `utils/` once, and flights/trains/hotels call one `price_multiplier`. Later the amenity list, which existed in two places, was cut down to a single definition.
+- **What I kept:** All of it. `[YOU: why this mattered to you]`
+
+### 6. Planning everything up front
+- **What I was trying to do:** "plan the entire remaining project and do it all".
+- **What came back:** A plan (in plan mode) for a fixed, code-driven workflow where the LLM is used in 4 places and code calls the mock tools, plus the eval dimensions and the strategy experiment.
+- **What I kept:** Approved as written. `[YOU: did you consider letting the LLM call the tools itself (ReAct)? Why not?]`
+
+### 7. A failing test exposed a product decision (budget scope)
+- **What happened:** A ranking test failed. No Caribbean week for 2 people came in under $3,000, because the total included the food & activities estimate.
+- **Decision:** A plain "under $2000" means flights + hotel (`transport_and_hotel`). Only an explicit "all-in" includes spending. The prompt, schema, ranking and test were all updated.
+- `[YOU: agree/disagree, and why]`
+
+### 8. The first live run: ranking picked a $5.5k option for a $2k budget
+- **What happened:** When no option fit a hard budget, the "nice hotel" comfort score beat the capped over-budget penalty and a 5★ Punta Cana option ranked high.
+- **Fix:** When nothing fits, the penalty is uncapped so the options closest to the budget win, and a test now checks this. The same run showed the text quoting cents; the prompt now says to round.
+- `[YOU: your read]`
+
+## Reflection
+
+`[YOU: rewrite each in your own words. The notes are reminders, not answers.]`
+
+- **Overall approach.** Planned first, stayed in tight control of the architecture choices (search provider, optimizer, objectives, utils), and let the agent drive the implementation. Reviewed the design at each checkpoint.
+- **What I reviewed by hand vs. trusted.** `[YOU: be honest. Which files did you read line by line (ranking? validate?), what did you skim (eval report formatting, CLI)?]`
+- **What I'd do differently.** `[YOU: e.g. write the eval cases before the pipeline; decide the budget scope rule earlier]`
+- **If this ran at 10k requests/hour:**
+  - **Model mix:** a cheap model (Haiku) for extraction and the compose text; a stronger model only for the shortlist.
+  - **Prompt caching:** cache the long, fixed prompt parts (catalog, instructions).
+  - **Search:** cache results by (vibe, region, month) instead of the raw request text, and precompute destination profiles offline so most requests need no live search.
+  - **Pricing:** cache or precompute price tables; real providers would need timeouts, fallbacks and partial results.
+  - **Evals:** run them in CI on every prompt change with the cached search fixtures, track cost and latency per request, and sample production traffic for the judge, calibrated against a small human-labelled set.
+  - **Latency:** run the per-city pricing in parallel, and stream the answer back.

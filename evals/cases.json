@@ -1,0 +1,92 @@
+[
+  {
+    "id": "beach_jfk",
+    "source": "assignment",
+    "request": "Relaxing beach week in February under $2000 for two, leaving from JFK. Want a nice hotel.",
+    "expect_status": "ok",
+    "checks": {"month": 2, "nights": 7, "travelers": 2, "min_stars": 4, "regions": ["caribbean", "north_america"], "budget": {"amount": 2000}}
+  },
+  {
+    "id": "europe_no_dates",
+    "source": "assignment",
+    "request": "Long weekend in Europe, flying from SFO. Walkable city, great food, boutique hotel under $300/night.",
+    "expect_status": "needs_clarification",
+    "checks": {"questions_about": ["timing"]}
+  },
+  {
+    "id": "family_no_origin",
+    "source": "assignment",
+    "request": "Family of 4 (kids 6 and 9), warm weather over spring break, ~$5k all-in. Need a place with a pool.",
+    "expect_status": "needs_clarification",
+    "checks": {"questions_about": ["origin"]}
+  },
+  {
+    "id": "anniversary_no_origin",
+    "source": "assignment",
+    "request": "Anniversary trip in May, somewhere romantic and not too touristy. We hated Santorini. Budget flexible but flag if it's blowing past $4k.",
+    "expect_status": "needs_clarification",
+    "checks": {"questions_about": ["origin"]}
+  },
+  {
+    "id": "lisbon_nearby",
+    "source": "assignment",
+    "request": "I'll be in Lisbon Oct 10-13 for a wedding. Want to tack on 5 days somewhere nearby. Already have the flight to Lisbon.",
+    "expect_status": "ok",
+    "checks": {"start_date": "2027-10-13", "nights": 5, "near": {"city": "lisbon", "max_km": 1500}, "exclude": ["lisbon"]}
+  },
+  {
+    "id": "tokyo_excl_flights",
+    "source": "assignment",
+    "request": "Tokyo for 8 days in November, two adults, $6k budget excluding flights. We've been once before.",
+    "expect_status": "ok",
+    "checks": {"destination": "tokyo", "month": 11, "travelers": 2, "no_transport": true, "budget": {"amount": 6000}}
+  },
+  {
+    "id": "cheap",
+    "source": "assignment",
+    "request": "Cheap.",
+    "expect_status": "needs_clarification",
+    "checks": {"questions_about": ["origin", "timing", "trip_kind"]}
+  },
+  {
+    "id": "anniversary_with_origin",
+    "source": "variant: adds origin",
+    "request": "Anniversary trip in May from Boston, somewhere romantic and not too touristy. We hated Santorini. Budget flexible but flag if it's blowing past $4k.",
+    "expect_status": "ok",
+    "checks": {"month": 5, "travelers": 2, "exclude": ["santorini"], "budget": {"amount": 4000, "strictness": "flag_if_over"}}
+  },
+  {
+    "id": "family_with_origin",
+    "source": "variant: adds origin",
+    "request": "Family of 4 (kids 6 and 9) from Chicago, warm weather over spring break, ~$5k all-in. Need a place with a pool.",
+    "expect_status": "ok",
+    "checks": {"month": 3, "travelers": 4, "amenities": ["pool"], "budget": {"amount": 5000}}
+  },
+  {
+    "id": "europe_with_month",
+    "source": "variant: adds month",
+    "request": "Long weekend in Europe in April, flying from SFO. Walkable city, great food, boutique hotel under $300/night.",
+    "expect_status": "ok",
+    "checks": {"month": 4, "regions": ["europe"], "max_hotel_nightly": 300}
+  },
+  {
+    "id": "not_covered_city",
+    "source": "edge: city outside catalog",
+    "request": "Weekend in Reykjavik from JFK in May for two.",
+    "expect_status": "not_covered"
+  },
+  {
+    "id": "contradictory_budget",
+    "source": "edge: impossible budget",
+    "request": "5-star week in Paris in June for two from New York, total budget $500.",
+    "expect_status": "ok",
+    "checks": {"destination": "paris", "month": 6, "min_stars": 5, "budget": {"amount": 500}}
+  },
+  {
+    "id": "nonstop_only",
+    "source": "edge: hard flight constraint",
+    "request": "Nonstop flights only. 4 nights in Miami from Boston in January for 2, no budget limit.",
+    "expect_status": "ok",
+    "checks": {"destination": "miami", "month": 1, "nights": 4, "max_stops": 0}
+  }
+]
