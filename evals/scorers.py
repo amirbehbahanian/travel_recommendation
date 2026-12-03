@@ -54,7 +54,7 @@ def score_constraints(case: dict, trace: PipelineTrace) -> Score:
     if "travelers" in c:
         out.append((r.travelers == c["travelers"], f"travelers {r.travelers} != {c['travelers']}"))
     if "destination" in c:
-        out.append((ids == [c["destination"]], f"destinations {ids} != [{c['destination']}]"))
+        out.append((bool(ids) and set(ids) == {c["destination"]}, f"destinations {ids} != {c['destination']}"))
     if "regions" in c:
         bad = [i for i in ids if cities[i].region not in c["regions"]]
         out.append((not bad, f"outside regions {c['regions']}: {bad}"))
@@ -116,13 +116,18 @@ def score_grounding(case: dict, trace: PipelineTrace) -> Score:
         return None, []
     cities = load_cities()
     out: list[tuple[bool, str]] = []
-    ids = [o.destination.id for o in r.options]
-    out.append((len(set(ids)) == len(ids), f"duplicate destinations: {ids}"))
+    pairs = [(o.destination.id, o.hotel.name) for o in r.options]
+    out.append((len(set(pairs)) == len(pairs), f"duplicate options: {pairs}"))
+    available = len({(s.candidate.city.id, s.candidate.hotel.hotel.id) for s in trace.ranking.ranked}) if trace.ranking else 3
+    expected = min(3, available)  # e.g. Paris has only two 5-star hotels
+    out.append((len(r.options) == expected, f"expected {expected} options, got {len(r.options)}"))
     for o in r.options:
         name = o.destination.name
         out.append((o.destination.id in cities, f"{name} not in catalog"))
         out.append((_transport_matches(trace, o), f"{name}: transport price not reproducible from the tool"))
         out.append((_hotel_matches(trace, o), f"{name}: hotel price not reproducible from the tool"))
         total = o.cost.transport_usd + o.cost.hotel_usd + o.cost.est_daily_spend_usd
-        out.append((abs(total - o.cost.total_usd) < 0.05, f"{name}: cost parts don't add up"))
+        core = o.cost.transport_usd + o.cost.hotel_usd
+        adds_up = abs(total - o.cost.total_usd) < 0.05 and abs(core - o.cost.transport_plus_hotel_usd) < 0.05
+        out.append((adds_up, f"{name}: cost parts don't add up"))
     return _fraction(out)

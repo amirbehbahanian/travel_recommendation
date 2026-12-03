@@ -59,9 +59,16 @@ def normalized_weights(obj: Objectives) -> dict[str, float]:
     return {k: max(0.0, v) / total for k, v in raw.items()}
 
 
-def _comfort(c: Candidate) -> float:
+def _comfort(c: Candidate, preferred: list[str]) -> float:
+    """Stars 40%, rating 25%, walkability 15%, share of preferred amenities 20% (full marks if none preferred)."""
     h = c.hotel.hotel
-    return 0.5 * (h.stars - 3) / 2 + 0.3 * min(1.0, max(0.0, (h.rating - 3.5) / 1.4)) + 0.2 * h.walkability / 10
+    preferred_share = sum(a in h.amenities for a in preferred) / len(preferred) if preferred else 1.0
+    return (
+        0.4 * (h.stars - 3) / 2
+        + 0.25 * min(1.0, max(0.0, (h.rating - 3.5) / 1.4))
+        + 0.15 * h.walkability / 10
+        + 0.2 * preferred_share
+    )
 
 
 def score_candidates(candidates: list[Candidate], trip: ResolvedTrip) -> RankingResult:
@@ -92,7 +99,7 @@ def score_candidates(candidates: list[Candidate], trip: ResolvedTrip) -> Ranking
     for c in pool:
         parts = {
             "price": cheapest / amount(c) if amount(c) > 0 else 1.0,
-            "comfort": _comfort(c),
+            "comfort": _comfort(c, trip.request.preferred_amenities),
             "vibe_fit": c.pick.vibe_fit,
             "travel_time": (fastest / c.transport.hours_each_way) if fastest and c.transport.hours_each_way else 1.0,
         }
@@ -114,27 +121,19 @@ def select(ranked: list[ScoredCandidate], strategy: Strategy, k: int = 3) -> lis
     """Pick k options from an already-sorted list.
 
     best_per_destination: the best combination of each city, then the top k cities.
-    top10_diverse: take the top 10 overall, then greedily prefer cities not yet chosen;
-                   fill any remaining slots with the next best combinations.
+    top10_diverse: take the top 10 overall, then greedily prefer cities not yet chosen.
+    Both fill any remaining slots (fewer than k cities) with the next best combinations
+    that use a hotel not already shown, so a single-destination request still gets k options.
     """
-    if strategy == "best_per_destination":
-        best: dict[str, ScoredCandidate] = {}
-        for s in ranked:
-            best.setdefault(s.candidate.city.id, s)
-        return list(best.values())[:k]
-
-    pool = ranked[:TOP_POOL]
+    pool = ranked if strategy == "best_per_destination" else ranked[:TOP_POOL]
     chosen: list[ScoredCandidate] = []
-    seen: set[str] = set()
     for s in pool:
-        if s.candidate.city.id not in seen:
+        if s.candidate.city.id not in {c.candidate.city.id for c in chosen}:
             chosen.append(s)
-            seen.add(s.candidate.city.id)
-        if len(chosen) == k:
-            return chosen
-    for s in pool:
-        if s not in chosen:
-            chosen.append(s)
-        if len(chosen) == k:
+    chosen = chosen[:k]
+    for s in ranked:
+        if len(chosen) >= k:
             break
-    return chosen
+        if s.candidate.hotel.hotel.id not in {c.candidate.hotel.hotel.id for c in chosen}:
+            chosen.append(s)
+    return sorted(chosen, key=lambda s: s.score, reverse=True)

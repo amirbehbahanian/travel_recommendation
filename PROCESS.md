@@ -55,6 +55,28 @@ Time spent: `[YOU: fill in, plus where the time went if over 2h]`
 - **Fix:** When nothing fits, the penalty is uncapped so the options closest to the budget win, and a test now checks this. The same run showed the text quoting cents; the prompt now says to round.
 - `[YOU: your read]`
 
+### 9. Letting the eval drive fixes (and testing my "top 10 → most varied" idea)
+- **What happened:** The first full eval run scored behavior 1.00, constraints 0.97 and judge 0.53.
+- **The failures and the judge's comments showed real bugs:**
+  - Lisbon started on Oct 16 instead of the day the wedding ended
+  - "boutique" was treated as a must-have, so Europe returned a single city
+  - when all 3 options were in one city, they all got the same "why" text
+- **Fixes:**
+  - an extraction rule for trips added after a dated event
+  - required vs. preferred amenities
+  - price 5 cities and return 3 (chosen from the experiment data)
+  - single-destination answers show 3 different hotels
+  - the written text is matched to options by number, not by city
+- **Result:** every deterministic dimension at 1.00, judge 0.62.
+- **My hypothesis:** the experiment showed "top 10 → 3 most varied" gives *fewer* distinct cities (2 vs 3) in 4 of 5 cases, so `best_per_destination` stays the default.
+- `[YOU: your take on trusting the judge. It marks down honest "impossible budget" answers.]`
+
+### 10. "Make sure empty lists and None returns don't cause unexpected behavior"
+- **What I was trying to do:** harden the code before submitting.
+- **What came back:** An audit of every place that returns `[]` or `None`. It found 9 problems, including two crashes: division by zero on a $0 budget, and a crash on month 13. Others were misleading: 0 nights or 7 stars emptied every city with the wrong caveat.
+- **Fix:** one `sanitize()` step that cleans up LLM values (each change listed in `assumptions`), the destination-equals-start-city case, recovery from a corrupt cache file, and a catch-all that turns any bug into `status: error`. There are 7 new tests.
+- `[YOU: why you asked for this]`
+
 ## Reflection
 
 `[YOU: rewrite each in your own words. The notes are reminders, not answers.]`

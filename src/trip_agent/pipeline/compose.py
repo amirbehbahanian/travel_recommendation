@@ -12,7 +12,7 @@ from trip_agent.schemas.llm_outputs import ComposedText
 def compose_text(request_text: str, trip: ResolvedTrip, chosen: list[ScoredCandidate], known_caveats: list[str]) -> ComposedText:
     options = [
         {
-            "city_id": s.candidate.city.id,
+            "option_number": i,
             "city": s.candidate.city.name,
             "shortlist_reason": s.candidate.pick.why,
             "transport": s.candidate.transport.description,
@@ -24,7 +24,7 @@ def compose_text(request_text: str, trip: ResolvedTrip, chosen: list[ScoredCandi
             "total_usd": round(s.candidate.total_usd, 2),
             "budget_status": s.budget_status,
         }
-        for s in chosen
+        for i, s in enumerate(chosen, 1)
     ]
     payload = {
         "request": request_text,

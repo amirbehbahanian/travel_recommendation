@@ -49,6 +49,27 @@ def test_best_per_destination_gives_distinct_cities(today):
     assert len({s.candidate.city.id for s in chosen}) == 3
 
 
+def test_single_destination_still_gets_three_distinct_hotels(today):
+    trip = validate(make_request(destinations=["Cancun"]), today)
+    candidates, _ = price_candidates(trip, PICKS[:1])
+    chosen = select(score_candidates(candidates, trip).ranked, "best_per_destination")
+    assert len(chosen) == 3 and len({s.candidate.hotel.hotel.id for s in chosen}) == 3
+
+
+def test_preferred_amenities_raise_comfort_without_filtering(today):
+    _, plain_candidates, plain = _ranked(today)
+    _, pref_candidates, pref = _ranked(today, preferred_amenities=["spa"])
+    assert len(plain_candidates) == len(pref_candidates)  # nothing filtered out
+    plain_comfort = {s.candidate.hotel.hotel.id: s.breakdown["comfort"] for s in plain.ranked}
+    seen = {True: 0, False: 0}
+    for s in pref.ranked:
+        has_spa = "spa" in s.candidate.hotel.hotel.amenities
+        expected = plain_comfort[s.candidate.hotel.hotel.id] - (0 if has_spa else 0.2)
+        assert abs(s.breakdown["comfort"] - expected) < 0.002
+        seen[has_spa] += 1
+    assert seen[True] and seen[False]
+
+
 def test_top10_diverse_prefers_distinct_cities_within_top10(today):
     _, _, result = _ranked(today)
     chosen = select(result.ranked, "top10_diverse")

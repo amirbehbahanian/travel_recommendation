@@ -18,7 +18,10 @@ def cached_json(cache_dir: Path | None, key: str, compute: Callable[[], dict]) -
         return compute()
     path = cache_dir / f"{key}.json"
     if path.exists():
-        return json.loads(path.read_text(encoding="utf-8"))
+        try:
+            return json.loads(path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            pass  # unreadable cache entry: recompute and overwrite it
     value = compute()
     cache_dir.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, indent=2), encoding="utf-8")

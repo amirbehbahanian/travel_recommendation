@@ -18,7 +18,9 @@ from trip_agent.utils.dates import first_weekday_on_or_after, next_future_date, 
 
 DEFAULT_NIGHTS = 5
 LONG_WEEKEND_NIGHTS = 3
+MAX_NIGHTS = 30
 DEFAULT_ADULTS = 2
+MIN_STARS, MAX_STARS = 3, 5
 SATURDAY, FRIDAY = 5, 4
 
 QUESTIONS = {
@@ -65,6 +67,32 @@ def _resolve_named(names: list[str]) -> tuple[list[City], list[str]]:
     return found, missing
 
 
+def sanitize(req: TripRequest) -> tuple[TripRequest, list[str]]:
+    """Clamp or drop out-of-range values from the LLM so later steps never divide by zero,
+    build impossible dates, or filter out every option. Each change is noted."""
+    updates: dict = {}
+    notes: list[str] = []
+    if req.month is not None and not 1 <= req.month <= 12:
+        updates["month"] = None
+    if req.nights is not None and not 1 <= req.nights <= MAX_NIGHTS:
+        updates["nights"] = None
+        notes.append(f"Ignored a trip length of {req.nights} nights; trips must be 1-{MAX_NIGHTS} nights.")
+    if req.adults is not None and req.adults < 1:
+        updates["adults"] = None
+    if any(not 0 <= a <= 17 for a in req.child_ages):
+        updates["child_ages"] = [a for a in req.child_ages if 0 <= a <= 17]
+    if req.min_hotel_stars is not None and not MIN_STARS <= req.min_hotel_stars <= MAX_STARS:
+        clamped = min(MAX_STARS, max(MIN_STARS, req.min_hotel_stars))
+        updates["min_hotel_stars"] = clamped
+        notes.append(f"Hotels here are rated {MIN_STARS}-{MAX_STARS} stars, so I used {clamped} stars as the minimum.")
+    if req.max_stops is not None and req.max_stops < 0:
+        updates["max_stops"] = None
+    if req.budget is not None and req.budget.amount_usd <= 0:
+        updates["budget"] = None
+        notes.append("Ignored a budget of zero or less.")
+    return (req.model_copy(update=updates) if updates else req), notes
+
+
 def _parse_iso(text: str | None) -> date | None:
     try:
         return date.fromisoformat(text) if text else None
@@ -106,7 +134,8 @@ def resolve_dates(req: TripRequest, today: date) -> tuple[date, date, list[str]]
 
 
 def validate(req: TripRequest, today: date) -> ResolvedTrip | NeedsClarificationResponse | NotCoveredResponse:
-    named = [n for n in [req.origin, *req.destinations, req.near] if n]
+    req, sanitize_notes = sanitize(req)
+    named =[n for n in [req.origin, *req.destinations, req.near] if n]
     found, uncovered = _resolve_named(named)
     if uncovered:
         examples = sorted(c.name for c in load_cities().values())
@@ -144,7 +173,7 @@ def validate(req: TripRequest, today: date) -> ResolvedTrip | NeedsClarification
         )
 
     start, end, date_notes = dates
-    assumptions = list(req.assumptions) + date_notes
+    assumptions = list(req.assumptions) + sanitize_notes + date_notes
     adults = req.adults
     if adults is None:
         adults = DEFAULT_ADULTS

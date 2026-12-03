@@ -15,7 +15,7 @@ class Shortlist(BaseModel):
 
 
 class OptionText(BaseModel):
-    city_id: str
+    option_number: int = Field(description="The option_number from the input this text belongs to.")
     why: str = Field(description="2-3 sentences on why this option fits, citing its real numbers.")
 
 

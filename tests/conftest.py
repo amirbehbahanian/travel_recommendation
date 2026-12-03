@@ -20,6 +20,7 @@ def make_request(**overrides) -> TripRequest:
         budget=None,
         min_hotel_stars=None,
         required_amenities=[],
+        preferred_amenities=[],
         max_stops=None,
         transport_already_booked=False,
         destinations=[],

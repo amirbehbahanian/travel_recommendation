@@ -3,7 +3,7 @@
 import argparse
 import sys
 
-from trip_agent.agent import plan_trip
+from trip_agent.agent import DEFAULT_SHORTLIST_SIZE, plan_trip
 from trip_agent.pipeline.ranking import STRATEGIES
 from trip_agent.schemas.response import OkResponse, TripIdeaResponse
 
@@ -33,7 +33,7 @@ def main() -> None:
     parser.add_argument("request", help="The travel request, in quotes.")
     parser.add_argument("--pretty", action="store_true", help="Print a readable summary instead of JSON.")
     parser.add_argument("--strategy", choices=STRATEGIES, default="best_per_destination")
-    parser.add_argument("--shortlist-size", type=int, default=3)
+    parser.add_argument("--shortlist-size", type=int, default=DEFAULT_SHORTLIST_SIZE, help="Cities to price before picking 3.")
     args = parser.parse_args()
 
     response = plan_trip(args.request, strategy=args.strategy, shortlist_size=args.shortlist_size)

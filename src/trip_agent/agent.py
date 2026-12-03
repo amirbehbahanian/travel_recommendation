@@ -5,6 +5,8 @@ A fixed workflow, not a free-form agent loop:
   -> rank (code, brute force) -> compose (LLM, text only)
 """
 
+import sys
+import traceback
 from dataclasses import dataclass, field
 from datetime import date
 
@@ -31,6 +33,7 @@ from trip_agent.schemas.response import (
 )
 from trip_agent.tools.mock_travel import load_cities
 
+DEFAULT_SHORTLIST_SIZE = 5  # candidates priced; 3 are returned. Chosen from the eval's strategy experiment.
 COMPARED_LABEL = {
     "transport_and_hotel": "transport_plus_hotel",
     "all_in": "total",
@@ -81,6 +84,7 @@ def _to_option(s: ScoredCandidate, why: str) -> TripOption:
         cost=CostBreakdown(
             transport_usd=c.transport.total_usd,
             hotel_usd=h.total_usd,
+            transport_plus_hotel_usd=round(c.transport.total_usd + h.total_usd, 2),
             est_daily_spend_usd=c.daily_spend_usd,
             total_usd=round(c.total_usd, 2),
         ),
@@ -94,7 +98,7 @@ def run_pipeline(
     text: str,
     *,
     strategy: Strategy = "best_per_destination",
-    shortlist_size: int = 3,
+    shortlist_size: int = DEFAULT_SHORTLIST_SIZE,
     today: date | None = None,
 ) -> PipelineTrace:
     trace = PipelineTrace()
@@ -121,13 +125,13 @@ def run_pipeline(
             return trace
 
         text_parts = compose_text(text, trip, chosen, caveats)
-        why_by_city = {o.city_id: o.why for o in text_parts.options}
+        why_by_number = {o.option_number: o.why for o in text_parts.options}
         budget = trip.request.budget
         trace.response = OkResponse(
             request_summary=text_parts.request_summary,
             dates=TravelDates(start=trip.start, end=trip.end, nights=trip.nights),
             travelers=trip.travelers,
-            options=[_to_option(s, why_by_city.get(s.candidate.city.id, s.candidate.pick.why)) for s in chosen],
+            options=[_to_option(s, why_by_number.get(i, s.candidate.pick.why)) for i, s in enumerate(chosen, 1)],
             budget_check=BudgetCheck(
                 limit_usd=budget.amount_usd,
                 scope=budget.scope,
@@ -143,6 +147,9 @@ def run_pipeline(
         )
     except LLMError as e:
         trace.response = ErrorResponse(kind=e.kind, message=e.message)
+    except Exception as e:  # a bug must still produce a typed response, not a traceback
+        traceback.print_exc(file=sys.stderr)
+        trace.response = ErrorResponse(kind="internal", message=f"Unexpected error: {type(e).__name__}: {e}")
     return trace
 
 

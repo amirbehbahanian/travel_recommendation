@@ -61,9 +61,9 @@ A fixed workflow, run by code. The LLM is used in exactly 4 places:
 request
   -> 1. extract    (LLM, structured output)   free text -> TripRequest
   -> 2. validate   (code)                     -> needs_clarification | not_covered | ResolvedTrip
-  -> 3. shortlist  (LLM + web_search)         5 searches x top 5 hits -> N covered cities with a vibe_fit score
+  -> 3. shortlist  (LLM + web_search)         5 searches x top 5 hits -> 5 covered cities with a vibe_fit score
   -> 4. price      (code, mock tools)         flights, trains, hotels for each city
-  -> 5. rank       (code, brute force)        score every transport x hotel combination
+  -> 5. rank       (code, brute force)        score every transport x hotel combination, return the best 3
   -> 6. compose    (LLM, structured output)   text only: summary, "why", extra caveats
   -> TripIdeaResponse
 ```
@@ -116,6 +116,12 @@ Questions come from fixed templates, so `"Cheap."` always gets the same 3 questi
 - exact dates when only a month is given (around mid-month)
 - budget type: a plain "under $X" is compared with flights + hotel; "all-in" also includes a food & activities estimate
 
+**Amenities:** must-haves ("need a pool") filter out hotels. Wishes ("boutique hotel") only raise the comfort score, so a city isn't dropped for lacking them.
+
+**Odd values from the LLM** (a 0 budget, month 13, 0 nights, 7 stars, negative stops) are cleaned up in one place, `sanitize()`, before use. Every change is listed in `assumptions`.
+
+**A named destination** still gets 3 options: the city's best combinations with different hotels.
+
 **Impossible budget:** when nothing fits a hard budget, the agent still answers. It shows the options closest to the budget, marks them `over` and adds a caveat.
 
 ## Evals
@@ -138,7 +144,28 @@ The report also includes the **strategy experiment**. On the same priced combina
 - `best_per_destination`: the best combination of each city
 - `top10_diverse`: the 10 best combinations overall, then 3 picked for different cities
 
-It runs at shortlist sizes 3 and 5. See the report for the results.
+It runs at shortlist sizes 3 and 5.
+
+### Latest results
+
+From [report.md](evals/results/report.md): `claude-opus-5-5`, medium effort, 13 cases, 133s wall time with 4 cases in parallel.
+
+| behavior | constraints | grounding | judge |
+|---|---|---|---|
+| 1.00 (13/13) | 1.00 (8/8) | 1.00 (8/8) | 0.62 |
+
+**What the eval changed along the way**
+- An earlier run scored constraints 0.97 and judge 0.53. It found:
+  - Lisbon's start date was 3 days late
+  - Europe returned a single city because "boutique" was treated as a must-have
+  - single-destination answers repeated the same "why" text for every option
+
+  All three are fixed, and the tests cover them.
+- **The judge is the weak dimension, and partly on purpose.** It marks down honest "nothing fits your $500 budget" answers (beach_jfk, contradictory_budget = 0.25) as if they ignored the budget. It isn't calibrated against human labels.
+
+**Strategy experiment.** `top10_diverse` gave **fewer** distinct cities in 4 of 5 cases (2 vs 3): the top 10 fill up with combinations from one city. It scores slightly higher only because it repeats the best city. `best_per_destination` stays the default.
+
+**Shortlist size.** Pricing 5 cities and returning 3 was more robust than pricing 3: when one city has no matching hotel, there's still a backup. This decided the default of 5.
 
 ## Decision log
 
@@ -155,9 +182,10 @@ It runs at shortlist sizes 3 and 5. See the report for the results.
 - **Single trip base.** No multi-city itineraries; "near X" means within 1,500 km of X.
 - **The daily-spend estimate is crude:** half the city's 3★ nightly rate per adult per day.
 - **Search quality depends on the web.** The shortlist step only accepts catalog cities and only cites URLs that actually appeared in the search hits, but a weak search still gives weaker picks.
-- **Latency:** about 40–60s per planned request on Opus with medium effort. Not tuned.
+- **Latency:** 15–70s per planned request on Opus with medium effort; 5–10s when it asks for clarification. Not tuned.
+- **Plain "under $X" budgets exclude the food & activities estimate,** so an option can be "within" budget while its displayed total is above $X. `transport_plus_hotel_usd` shows the compared number, but the judge still found this confusing.
 - **No retries beyond the SDK's, no logging/tracing, no async.** Explicitly out of scope.
-- **The judge is a single cheap model** with no calibration set.
+- **The judge is a single cheap model** with no calibration set, and it penalizes honest "impossible budget" answers.
 
 ## Project layout
 

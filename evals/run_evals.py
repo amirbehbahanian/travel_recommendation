@@ -19,7 +19,7 @@ from pathlib import Path
 from judge import judge_fit
 from scorers import score_behavior, score_constraints, score_grounding
 
-from trip_agent.agent import PipelineTrace, run_pipeline
+from trip_agent.agent import DEFAULT_SHORTLIST_SIZE, PipelineTrace, run_pipeline
 from trip_agent.config import get_settings
 from trip_agent.llm import LLMError
 from trip_agent.pipeline.pricing import price_candidates
@@ -68,7 +68,7 @@ def strategy_experiment(rows: list[dict]) -> list[dict]:
             continue  # only cases where the agent chose destinations itself
         for size in (3, 5):
             ranked = trace.ranking.ranked
-            if size != 3:
+            if size != DEFAULT_SHORTLIST_SIZE:
                 try:
                     picks = shortlist(trace.trip, row["request"], size).picks
                 except LLMError as e:
@@ -124,7 +124,8 @@ def write_report(rows: list[dict], experiment: list[dict], elapsed: float, use_j
             "",
             "## Strategy experiment: best_per_destination vs top10_diverse",
             "",
-            "Same priced combinations, two ways of choosing 3 options. Shortlist size 3 reuses the run above; size 5 re-runs only the shortlist step.",
+            f"Same priced combinations, two ways of choosing 3 options. Shortlist size {DEFAULT_SHORTLIST_SIZE} reuses the run above; "
+            "the other size re-runs only the shortlist step (web search is cached).",
             "",
             "| Case | Shortlist | Strategy | Distinct cities | Mean score | Mean total | Same picks |",
             "|---|---|---|---|---|---|---|",

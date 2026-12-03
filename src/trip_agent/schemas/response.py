@@ -34,6 +34,7 @@ class HotelChoice(BaseModel):
 class CostBreakdown(BaseModel):
     transport_usd: float
     hotel_usd: float
+    transport_plus_hotel_usd: float = Field(description="What a plain 'under $X' budget is compared with.")
     est_daily_spend_usd: float = Field(description="Rough food/activities estimate, not a quote.")
     total_usd: float
 

@@ -34,6 +34,8 @@ def _transport_options(trip: ResolvedTrip, city: City) -> list[TransportChoice]:
     if not trip.needs_transport:
         return [TransportChoice(mode="none", description="Transport not included", total_usd=0.0)]
     assert trip.origin is not None  # validate() guarantees an origin when transport is needed
+    if city.id == trip.origin.id:
+        return [TransportChoice(mode="none", description=f"No transport needed: you start in {city.name}", total_usd=0.0)]
     max_stops = trip.request.max_stops if trip.request.max_stops is not None else DEFAULT_MAX_STOPS
     options = [
         TransportChoice(

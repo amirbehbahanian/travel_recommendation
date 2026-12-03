@@ -38,7 +38,8 @@ class TripRequest(BaseModel):
     child_ages: list[int] = Field(description="Ages of children travelling, empty if none.")
     budget: Budget | None
     min_hotel_stars: int | None = Field(description="3, 4 or 5 if the user asked for a hotel level ('nice hotel' = 4).")
-    required_amenities: list[Amenity]
+    required_amenities: list[Amenity] = Field(description="Must-haves only; hotels without them are excluded.")
+    preferred_amenities: list[Amenity] = Field(description="Nice-to-haves; they raise a hotel's comfort score.")
     max_stops: int | None = Field(description="Maximum flight stops if the user said so ('nonstop' = 0).")
     transport_already_booked: bool = Field(description="True if the user already has their transport to the trip's base.")
     destinations: list[str] = Field(description="Destinations the user explicitly asked for. Empty if they want suggestions.")
