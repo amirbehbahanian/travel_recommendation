@@ -6,7 +6,7 @@
       "request": "Relaxing beach week in February under $2000 for two, leaving from JFK. Want a nice hotel.",
       "expected": "ok",
       "got": "ok",
-      "latency_s": 25.3,
+      "latency_s": 27.8,
       "scores": {
         "behavior": 1.0,
         "constraints": 1.0,
@@ -14,10 +14,10 @@
         "judge": 0.25
       },
       "failures": [],
-      "judge_reason": "The destinations suit a relaxing February beach trip with adults-only, beach-access resorts, but all three options run roughly $2,900 to $3,100 for flights and hotel alone and about $4,000 with daily spend, far over the hard $2,000 limit, so the budget constraint is largely unmet even though the assistant discloses it.",
+      "judge_reason": "All three options are beach resorts with relaxing vibes and good hotels, but every option is well over the hard $2,000 budget (the response admits this), so the options largely ignore the budget constraint the user set.",
       "response": {
         "status": "ok",
-        "request_summary": "You want a relaxing 7-night beach week from JFK for two adults (Feb 13\u201320, 2027) at a nice 4-star-or-better hotel, keeping flights and hotel under $2,000.",
+        "request_summary": "You asked for a relaxing 7-night beach week in February for two adults, flying from JFK, with a nice hotel and a total budget under $2,000.",
         "dates": {
           "start": "2027-02-13",
           "end": "2027-02-20",
@@ -31,8 +31,8 @@
               "name": "Cancun",
               "country": "Mexico"
             },
-            "why": "Cancun is the lowest-priced option at $3,983 total, with a $929 round-trip flight (1 stop) and $2,003 for 7 nights at the 4-star Cancun Plaza Resort (rated 4.3). The hotel is adults-only with beach access, a pool and breakfast included, which suits a quiet, relaxing week.",
-            "vibe_fit": 0.9,
+            "why": "Cancun is the cheapest of the three at $3,983 total, with a $929 round-trip flight (1 stop) and a 4-star, adults-only hotel rated 4.3 for $2,003. Cancun Plaza Resort has beach access, a pool and breakfast included, which suits a quiet, relaxing week. February is usually warm and dry here.",
+            "vibe_fit": 0.88,
             "transport": {
               "mode": "flight",
               "description": "Round-trip flight JFK to CUN, 1 stop",
@@ -63,13 +63,13 @@
               "total_usd": 3982.87
             },
             "budget_status": "over",
-            "score": 0.5898,
+            "score": 0.3023,
             "score_breakdown": {
               "price": 1.0,
               "comfort": 0.603,
-              "vibe_fit": 0.9,
+              "vibe_fit": 0.88,
               "travel_time": 0.443,
-              "over_budget_penalty": -0.233
+              "over_budget_penalty": -0.496
             }
           },
           {
@@ -78,8 +78,8 @@
               "name": "Punta Cana",
               "country": "Dominican Republic"
             },
-            "why": "Punta Cana comes to $4,107 total, with a $1,002 round-trip flight (1 stop) and $2,125 for the 4-star Punta Cana Plaza Resort, the highest-rated hotel here at 4.4. It has the most amenities of the three: adults-only, beach access, a spa, gym and pool, plus breakfast included, so it is the most pampering choice for a little more money.",
-            "vibe_fit": 0.85,
+            "why": "Punta Cana costs $4,107 total, with a $1,002 flight (1 stop) and the highest-rated hotel of the three: Punta Cana Plaza Resort (4 stars, 4.4) for $2,125. It has the most amenities, including beach access, a spa, a gym, a pool and breakfast, and it is adults-only. The estimated daily spend of $980 is the lowest of the three options.",
+            "vibe_fit": 0.84,
             "transport": {
               "mode": "flight",
               "description": "Round-trip flight JFK to PUJ, 1 stop",
@@ -113,13 +113,13 @@
               "total_usd": 4106.63
             },
             "budget_status": "over",
-            "score": 0.51,
+            "score": 0.2553,
             "score_breakdown": {
-              "price": 0.938,
+              "price": 0.97,
               "comfort": 0.621,
-              "vibe_fit": 0.85,
+              "vibe_fit": 0.84,
               "travel_time": 0.443,
-              "over_budget_penalty": -0.282
+              "over_budget_penalty": -0.527
             }
           },
           {
@@ -128,8 +128,8 @@
               "name": "San Juan",
               "country": "Puerto Rico"
             },
-            "why": "San Juan totals $4,187, with the cheapest flight at $913 (1 stop) and $2,154 for the 4-star San Juan Garden Resort (rated 4.2), which has beach access, a pool and a spa. As a US territory it needs no passport, though its beaches feel more city-style than secluded.",
-            "vibe_fit": 0.72,
+            "why": "San Juan is the priciest at $4,187 total, with a $913 flight (1 stop) and the 4-star San Juan Garden Resort (rating 4.2) for $2,154, which has beach access, a pool and a spa. As a US territory, it needs no passport. Its beaches feel more like a city than a secluded escape, and this hotel does not include breakfast or adults-only quiet.",
+            "vibe_fit": 0.74,
             "transport": {
               "mode": "flight",
               "description": "Round-trip flight JFK to SJU, 1 stop",
@@ -160,41 +160,43 @@
               "total_usd": 4186.83
             },
             "budget_status": "over",
-            "score": 0.5038,
+            "score": 0.2103,
             "score_breakdown": {
-              "price": 0.956,
+              "price": 0.951,
               "comfort": 0.66,
-              "vibe_fit": 0.72,
+              "vibe_fit": 0.74,
               "travel_time": 0.435,
-              "over_budget_penalty": -0.267
+              "over_budget_penalty": -0.547
             }
           }
         ],
         "budget_check": {
           "limit_usd": 2000.0,
-          "scope": "transport_and_hotel",
+          "scope": "all_in",
           "strictness": "hard",
-          "compared_amount": "transport_plus_hotel",
+          "compared_amount": "total",
           "all_options_within": false
         },
         "assumptions": [
-          "Read 'for two' as 2 adults with no children.",
           "Read 'week' as 7 nights.",
-          "Read 'February' as February 2027, the next upcoming February.",
-          "Read 'under $2000' as a hard total budget for flights and hotel for both travellers combined.",
+          "Read 'February' as February 2027, the next upcoming February; exact dates not given.",
+          "Read 'for two' as 2 adults with no children.",
+          "Treated 'under $2000' as a hard all-in budget for both travellers combined (flights + hotel + estimated food and activities).",
           "Read 'nice hotel' as 4 stars or more.",
-          "Added beach access as a preferred, not required, amenity because this is a beach trip.",
-          "No destination was named, so destinations are left empty for suggestions.",
+          "Added beach access as a preferred (not required) amenity since it's a beach trip.",
+          "No destination specified, so suggestions are wanted.",
+          "Raised comfort weight for 'nice hotel' and price weight for the firm budget cap.",
           "No exact dates given, so I priced Feb 13 to Feb 20, 2027."
         ],
         "caveats": [
           "Nothing I found fits your $2,000 budget, so these are the closest options and they go over.",
-          "The totals shown include estimated daily spending for food and activities ($980\u2013$1,120 for the week), but even flights plus hotel alone are well over $2,000 for every option.",
-          "For each option, the hotel cost alone is over $2,000, so staying within budget would likely mean a 3-star hotel, fewer nights or different dates.",
-          "The hotels actually priced cost much more per night than the 'starting from' rates mentioned in the destination notes.",
-          "San Juan is known for nonstop flights from JFK, but the flight priced here has 1 stop, so a nonstop option may cost a different amount.",
-          "Mid-February is peak dry season in the Caribbean, which means great beach weather but also high-season prices and busier resorts.",
-          "All prices are estimates based on mock data and will differ when you actually book."
+          "Even the cheapest option, Cancun at $3,983, is about double your $2,000 limit, and the hotel alone in every option costs more than $2,000.",
+          "To get close to $2,000, you would likely need a 3-star hotel, fewer nights or a lower daily spend, which conflicts with your wish for a nice hotel.",
+          "The San Juan price is for a 1-stop flight; nonstop flights from JFK may exist but were not part of this price.",
+          "Cancun and Punta Cana are international trips, so both travellers will need valid passports.",
+          "These dates include Presidents' Day weekend (February 15, 2027), and mid-February is peak season in the Caribbean, so prices may be higher than in other weeks.",
+          "Food and activity costs are rough estimates and could be lower if you choose cheaper meals or fewer paid outings.",
+          "All prices are estimates from mock data, so check real prices before you book."
         ],
         "sources": [
           "https://www.priceoftravel.com/cheap-great-weather-places-to-visit-february",
@@ -202,10 +204,12 @@
           "https://manyflights.io/blog/cheap-warm-places-to-fly-from-us-february",
           "https://onlybyland.com/cheap-beach-vacations-in-february/",
           "https://www.jetpacglobal.com/blog/best-caribbean-islands-to-visit-in-february/",
+          "https://dollarflightclub.com/articles/travel-february-budget/",
           "https://onlybyland.com/cheap-beach-vacations-from-nyc/",
+          "https://worldwildschooling.com/tropical-destinations-close-to-nyc/",
           "https://www.joannae.com/best-caribbean-islands-to-visit-in-february/",
           "https://hauteretreats.com/short-flights-from-nyc-to-the-beach/",
-          "https://bethgraham.com/best-caribbean-islands-winter/"
+          "https://thecourtneyluxblog.com/cheap-warm-places-to-visit-in-february-u-s/"
         ]
       }
     },
@@ -215,7 +219,7 @@
       "request": "Long weekend in Europe, flying from SFO. Walkable city, great food, boutique hotel under $300/night.",
       "expected": "needs_clarification",
       "got": "needs_clarification",
-      "latency_s": 6.5,
+      "latency_s": 7.4,
       "scores": {
         "behavior": 1.0,
         "constraints": null,
@@ -227,7 +231,8 @@
         "status": "needs_clarification",
         "message": "Happy to help! I just need a bit more info before I can suggest a trip:",
         "questions": [
-          "Roughly when do you want to go? A month is enough."
+          "Roughly when do you want to go? A month is enough.",
+          "How many people are going? If any are kids, what are their ages?"
         ],
         "understood": {
           "origin": "SFO",
@@ -259,7 +264,7 @@
             "walkable",
             "great food",
             "boutique hotel",
-            "European city"
+            "Europe"
           ]
         }
       }
@@ -270,7 +275,7 @@
       "request": "Family of 4 (kids 6 and 9), warm weather over spring break, ~$5k all-in. Need a place with a pool.",
       "expected": "needs_clarification",
       "got": "needs_clarification",
-      "latency_s": 6.5,
+      "latency_s": 6.4,
       "scores": {
         "behavior": 1.0,
         "constraints": null,
@@ -315,12 +320,11 @@
           "excluded_places": [],
           "trip_type": "family",
           "vibe": [
-            "warm weather",
             "family-friendly"
           ],
           "features": [
-            "pool",
-            "warm weather"
+            "warm weather",
+            "pool"
           ]
         }
       }
@@ -331,7 +335,7 @@
       "request": "Anniversary trip in May, somewhere romantic and not too touristy. We hated Santorini. Budget flexible but flag if it's blowing past $4k.",
       "expected": "needs_clarification",
       "got": "needs_clarification",
-      "latency_s": 6.3,
+      "latency_s": 6.0,
       "scores": {
         "behavior": 1.0,
         "constraints": null,
@@ -350,13 +354,13 @@
           "start_date": null,
           "end_date": null,
           "month": 5,
-          "timing_hint": "May",
+          "timing_hint": null,
           "nights": null,
           "adults": 2,
           "child_ages": [],
           "budget": {
             "amount_usd": 4000.0,
-            "scope": "transport_and_hotel",
+            "scope": "all_in",
             "strictness": "flag_if_over"
           },
           "min_hotel_stars": null,
@@ -382,20 +386,64 @@
       "id": "lisbon_nearby",
       "source": "assignment",
       "request": "I'll be in Lisbon Oct 10-13 for a wedding. Want to tack on 5 days somewhere nearby. Already have the flight to Lisbon.",
+      "expected": "needs_clarification",
+      "got": "needs_clarification",
+      "latency_s": 9.0,
+      "scores": {
+        "behavior": 1.0,
+        "constraints": null,
+        "grounding": null,
+        "judge": null
+      },
+      "failures": [],
+      "response": {
+        "status": "needs_clarification",
+        "message": "Happy to help! I just need a bit more info before I can suggest a trip:",
+        "questions": [
+          "How many people are going? If any are kids, what are their ages?"
+        ],
+        "understood": {
+          "origin": "Lisbon",
+          "start_date": "2027-10-13",
+          "end_date": "2027-10-18",
+          "month": 10,
+          "timing_hint": "after a wedding in Lisbon Oct 10-13",
+          "nights": 5,
+          "adults": null,
+          "child_ages": [],
+          "budget": null,
+          "min_hotel_stars": null,
+          "required_amenities": [],
+          "preferred_amenities": [],
+          "max_stops": null,
+          "transport_already_booked": false,
+          "destinations": [],
+          "near": "Lisbon",
+          "excluded_places": [],
+          "trip_type": null,
+          "vibe": [],
+          "features": []
+        }
+      }
+    },
+    {
+      "id": "lisbon_nearby_with_count",
+      "source": "variant: adds traveller count",
+      "request": "I'll be in Lisbon Oct 10-13 for a wedding with my partner. We want to tack on 5 days somewhere nearby. Already have the flights to Lisbon.",
       "expected": "ok",
       "got": "ok",
-      "latency_s": 27.8,
+      "latency_s": 51.7,
       "scores": {
         "behavior": 1.0,
         "constraints": 1.0,
         "grounding": 1.0,
-        "judge": 0.75
+        "judge": 0.5
       },
       "failures": [],
-      "judge_reason": "The three options (Seville, Algarve, Marrakech) are reachable from Lisbon, span different vibes and budgets, and come with October-specific reasoning, though Marrakech is a stretch as 'nearby' and the request gave no vibe or budget preference to tailor against.",
+      "judge_reason": "The three destinations suit a couple's post-wedding trip, but the answer defaults to flights for short hops that a train could cover, the Seville hotel is a weak fit with only a spa listed, and the daily spending is counted only once, so the totals are understated.",
       "response": {
         "status": "ok",
-        "request_summary": "You're attending a wedding in Lisbon on Oct 10-13 and want to add 5 more nights somewhere nearby, from Oct 13 to Oct 18, with your flight to Lisbon already booked.",
+        "request_summary": "You and your partner want to add 5 nights somewhere near Lisbon, from October 13 to 18, 2027, right after the wedding, without a set budget.",
         "dates": {
           "start": "2027-10-13",
           "end": "2027-10-18",
@@ -405,55 +453,12 @@
         "options": [
           {
             "destination": {
-              "id": "seville",
-              "name": "Seville",
-              "country": "Spain"
-            },
-            "why": "Seville is the cheapest pick at about $1,127 in total, with a short nonstop round-trip flight from Lisbon for $232. You'd stay at the 3-star Seville Harbor Hotel (rated 4.2, with a spa) for $370, and the rest is roughly $525 in estimated daily spending. It's a lively change of country, and October there is milder and less crowded.",
-            "vibe_fit": 0.85,
-            "transport": {
-              "mode": "flight",
-              "description": "Round-trip flight LIS to SVQ, nonstop",
-              "stops": 0,
-              "hours_each_way": 0.9,
-              "total_usd": 231.89
-            },
-            "hotel": {
-              "name": "Seville Harbor Hotel",
-              "stars": 3,
-              "rating": 4.2,
-              "amenities": [
-                "spa"
-              ],
-              "avg_nightly_usd": 73.96,
-              "nights": 5,
-              "rooms": 1,
-              "total_usd": 369.79
-            },
-            "cost": {
-              "transport_usd": 231.89,
-              "hotel_usd": 369.79,
-              "transport_plus_hotel_usd": 601.68,
-              "est_daily_spend_usd": 525.0,
-              "total_usd": 1126.68
-            },
-            "budget_status": "no_budget",
-            "score": 0.8188,
-            "score_breakdown": {
-              "price": 0.97,
-              "comfort": 0.475,
-              "vibe_fit": 0.85,
-              "travel_time": 0.889
-            }
-          },
-          {
-            "destination": {
               "id": "algarve",
               "name": "Algarve (Faro)",
               "country": "Portugal"
             },
-            "why": "The Algarve is the relaxing, splurge choice at about $2,299 in total, mostly because of the 5-star Algarve Central Resort (rated 4.6) at $1,454. The resort has a pool, beach access, a spa and a gym, and the nonstop round-trip flight to Faro is $370. October is one of the best months there, with warm days, a sea around 20-21\u00b0C and smaller crowds.",
-            "vibe_fit": 0.88,
+            "why": "This is the most relaxing and upscale pick, at $2,299 in total, with a nonstop round-trip flight to Faro ($370) and a 5-star resort rated 4.6 ($1,454). The resort has a pool, beach access, a spa and a gym, which suits unwinding after the wedding. The Algarve also still tends to have beach days in October.",
+            "vibe_fit": 0.85,
             "transport": {
               "mode": "flight",
               "description": "Round-trip flight LIS to FAO, nonstop",
@@ -486,94 +491,133 @@
               "total_usd": 2298.62
             },
             "budget_status": "no_budget",
-            "score": 0.7869,
+            "score": 0.7629,
             "score_breakdown": {
               "price": 0.475,
               "comfort": 0.901,
-              "vibe_fit": 0.88,
+              "vibe_fit": 0.85,
               "travel_time": 1.0
             }
           },
           {
             "destination": {
-              "id": "marrakech",
-              "name": "Marrakech",
-              "country": "Morocco"
+              "id": "seville",
+              "name": "Seville",
+              "country": "Spain"
             },
-            "why": "Marrakech offers something completely different for about $1,189 in total, with a nonstop round-trip flight for $425. The 4-star Marrakech Plaza Hotel (rated 4.1) costs $414 and includes a pool, a gym and breakfast. It also has the lowest estimated daily spending, at $350. October brings sunny, dry weather that is good for mountain day trips.",
+            "why": "Seville is the cheapest option at $1,127 in total, with a nonstop round-trip flight for $232 and a 3-star hotel rated 4.2 for $370. It's a romantic, walkable city that adds a second country to your trip. The hotel is simpler than the others, with a spa as its only listed amenity.",
+            "vibe_fit": 0.7,
+            "transport": {
+              "mode": "flight",
+              "description": "Round-trip flight LIS to SVQ, nonstop",
+              "stops": 0,
+              "hours_each_way": 0.9,
+              "total_usd": 231.89
+            },
+            "hotel": {
+              "name": "Seville Harbor Hotel",
+              "stars": 3,
+              "rating": 4.2,
+              "amenities": [
+                "spa"
+              ],
+              "avg_nightly_usd": 73.96,
+              "nights": 5,
+              "rooms": 1,
+              "total_usd": 369.79
+            },
+            "cost": {
+              "transport_usd": 231.89,
+              "hotel_usd": 369.79,
+              "transport_plus_hotel_usd": 601.68,
+              "est_daily_spend_usd": 525.0,
+              "total_usd": 1126.68
+            },
+            "budget_status": "no_budget",
+            "score": 0.7549,
+            "score_breakdown": {
+              "price": 0.97,
+              "comfort": 0.475,
+              "vibe_fit": 0.7,
+              "travel_time": 0.889
+            }
+          },
+          {
+            "destination": {
+              "id": "porto",
+              "name": "Porto",
+              "country": "Portugal"
+            },
+            "why": "Porto comes to $1,319 in total, with a nonstop round-trip flight ($340) and a 3-star hotel rated 4.0 ($479). The hotel includes breakfast and has a pool, a spa and a boutique feel. Porto is great for a couple who loves food and wine, and the Douro Valley wineries are an easy day trip.",
             "vibe_fit": 0.8,
             "transport": {
               "mode": "flight",
-              "description": "Round-trip flight LIS to RAK, nonstop",
+              "description": "Round-trip flight LIS to OPO, nonstop",
               "stops": 0,
-              "hours_each_way": 1.5,
-              "total_usd": 425.37
+              "hours_each_way": 0.8,
+              "total_usd": 339.61
             },
             "hotel": {
-              "name": "Marrakech Plaza Hotel",
-              "stars": 4,
-              "rating": 4.1,
+              "name": "Porto Central House",
+              "stars": 3,
+              "rating": 4.0,
               "amenities": [
                 "pool",
-                "gym",
+                "spa",
+                "boutique",
                 "breakfast_included"
               ],
-              "avg_nightly_usd": 82.81,
+              "avg_nightly_usd": 95.8,
               "nights": 5,
               "rooms": 1,
-              "total_usd": 414.04
+              "total_usd": 479.02
             },
             "cost": {
-              "transport_usd": 425.37,
-              "hotel_usd": 414.04,
-              "transport_plus_hotel_usd": 839.41,
-              "est_daily_spend_usd": 350.0,
-              "total_usd": 1189.41
+              "transport_usd": 339.61,
+              "hotel_usd": 479.02,
+              "transport_plus_hotel_usd": 818.63,
+              "est_daily_spend_usd": 500.0,
+              "total_usd": 1318.63
             },
             "budget_status": "no_budget",
-            "score": 0.7328,
+            "score": 0.7505,
             "score_breakdown": {
-              "price": 0.919,
-              "comfort": 0.552,
+              "price": 0.829,
+              "comfort": 0.409,
               "vibe_fit": 0.8,
-              "travel_time": 0.533
+              "travel_time": 1.0
             }
           }
         ],
         "budget_check": null,
         "assumptions": [
-          "Took the next future occurrence of Oct 10-13, which is 2027.",
-          "The extension starts on 2027-10-13, the day the wedding ends.",
-          "Read '5 days' as 5 nights, so the trip ends 2027-10-18.",
-          "Set origin and near to Lisbon because the user will already be there.",
-          "The flight to Lisbon is booked, but transport from Lisbon to the nearby destination still needs to be found, so transport_already_booked is false.",
-          "The number of travellers is unclear ('I'), so adults is left null.",
-          "No budget, hotel level or vibe was given, so near-default objectives are used, with a slight boost to travel_time because the user asked for somewhere nearby.",
-          "Number of travellers not given, so I assumed 2 adults."
+          "Took October 10-13 as the next occurrence, October 2027, since today is 2026-12-02.",
+          "Started the extension on October 13, the day the wedding ends, and read '5 days' as 5 nights, ending October 18, 2027.",
+          "Counted 2 adults: the user and their partner.",
+          "Set origin and 'near' to Lisbon, since the extra days start there and should be somewhere nearby.",
+          "Left destinations empty because the user wants suggestions near Lisbon.",
+          "Set transport_already_booked to false: the flights to Lisbon are booked, but transport from Lisbon to the nearby destination still needs to be found.",
+          "Assumed no children are travelling.",
+          "No budget, hotel level or vibe was given, so I left those empty and used the default objective weights."
         ],
         "caveats": [
-          "All prices are estimates from mock data and may differ from real fares and hotel rates when you book.",
-          "We assumed 2 adults because your message didn't say how many people are travelling, so the costs will change if it's just you or a larger group.",
-          "We assumed your trip is in 2027 (the next upcoming Oct 10-13), so let us know if you meant a different year.",
-          "For the Algarve, the price uses a flight, but the trip is also about 3 hours by train or car from Lisbon, which could be cheaper or simpler.",
-          "Marrakech is outside the EU, so check the passport and entry rules for your nationality before booking.",
-          "Marrakech afternoons can still reach 26-30\u00b0C in October, so pack for heat."
+          "All prices are estimates based on mock data, so actual flight and hotel prices may differ.",
+          "Each total appears to include the estimated daily spending ($475\u2013$525) only once, so your real costs over 5 nights could be noticeably higher.",
+          "Porto is a short train ride and the Algarve is about 3 hours by train or road from Lisbon, so taking the train could be cheaper and simpler than the flights included here.",
+          "Seville's October weather wasn't confirmed by our sources, though mid-October is usually milder than its very hot summer.",
+          "Porto tends to get more rain in mid-October than the south, so pack a rain jacket if you choose it.",
+          "October beach weather in the Algarve is usually pleasant but not guaranteed, and the sea will be cooler than in summer."
         ],
         "sources": [
-          "https://www.roughguides.com/articles/algarve-weather-october-travel-tips/",
-          "https://www.algarve-tourist.com/guides/algarve-in-october.html",
-          "https://worldtraveltoucan.com/visiting-the-algarve-in-october/",
-          "https://escapetoalgarve.com/algarve-in-october/",
-          "https://us.trip.com/flights/lisbon-to-seville/airfares-lis-svq/",
-          "https://www.trabber.us/flights-lisbon-seville-lis-svq/",
-          "https://www.omio.com/buses/lisbon/seville",
-          "https://seecrettours.co.uk/en/driving-from-lisbon-to-seville.html",
-          "https://travelscoop.co.uk/weather-october/morocco/marrakech",
-          "https://citytoursmorocco.com/marrakech-in-october",
-          "https://weathermarrakech.com/marrakech-weather-october/",
           "https://myportugalholiday.com/portugal-guides/portugal-october.html",
-          "https://wetravelportugal.com/portugal-october/",
-          "https://unlockportugal.co/travel/portugal-in-october/"
+          "https://www.theportugalguides.com/practical/porto-vs-algarve/",
+          "https://travelportugalnow.com/porto-vs-algarve/",
+          "https://www.globalhighlights.com/portugal/weather-in-october",
+          "https://lisbonlisboaportugal.com/lisbon-tour/where-to-go-after-lisbon-destinations-to-add-onto-trip.html",
+          "https://www.kimkim.com/c/5-days-in-portugal-unique-itinerary-ideas",
+          "https://bestmarrakechexcursions.com/travel-to-morocco-from-portugal/",
+          "https://travelisto.com/travel/spain-portugal-morocco-tours/",
+          "https://wanderlog.com/drive/between/9626/79299/lisbon-to-marrakech-drive"
         ]
       }
     },
@@ -583,7 +627,7 @@
       "request": "Tokyo for 8 days in November, two adults, $6k budget excluding flights. We've been once before.",
       "expected": "ok",
       "got": "ok",
-      "latency_s": 18.6,
+      "latency_s": 20.1,
       "scores": {
         "behavior": 1.0,
         "constraints": 1.0,
@@ -591,10 +635,10 @@
         "judge": 0.5
       },
       "failures": [],
-      "judge_reason": "All three options are Tokyo hotels that fit the November timing, two travellers and the budget, but they are near-identical, the repeat-visit context is only mentioned in a caveat rather than shaping the picks, and the 'vibe_fit' of 1.0 is not justified.",
+      "judge_reason": "All three options are Tokyo hotels with seasonal November notes, but none is tailored to a repeat visitor or a comfortable two-adult trip, the $980 daily-spend estimate is unrealistically low, and amenities like 'family_friendly' are irrelevant.",
       "response": {
         "status": "ok",
-        "request_summary": "You'd like a return trip to Tokyo for two adults for 8 days (7 nights) in November, with a firm $6,000 budget that excludes flights.",
+        "request_summary": "You want a 7-night return trip to Tokyo for two adults, Nov 13 to 20, 2027, with a firm $6,000 budget that excludes flights.",
         "dates": {
           "start": "2027-11-13",
           "end": "2027-11-20",
@@ -608,7 +652,7 @@
               "name": "Tokyo",
               "country": "Japan"
             },
-            "why": "This is the cheapest option at about $1,713 in total, with $733 for the Tokyo Grand Hotel and an estimated $980 for daily spending. It's a 3-star hotel rated 3.9, and it includes breakfast and a pool. It leaves the most room in your budget for extras.",
+            "why": "This is the cheapest option at $1,713 in total, with $733 for the 3-star Tokyo Grand Hotel (rating 3.9) and about $980 in estimated day-to-day spending. It is the only option with a pool, and breakfast is included, which helps stretch your money further. It leaves the most room in your budget for food, shopping or day trips beyond the usual first-visit spots.",
             "vibe_fit": 1.0,
             "transport": {
               "mode": "none",
@@ -652,7 +696,7 @@
               "name": "Tokyo",
               "country": "Japan"
             },
-            "why": "This is the most comfortable pick, at about $2,240 in total, with $1,260 for the Tokyo Palms House and the same $980 spending estimate. It's a 4-star boutique hotel with the best rating of the three, at 4.5. Even so, it uses well under half of your $6,000.",
+            "why": "This is the most comfortable pick, with a total of $2,240 for the 4-star Tokyo Palms House, which has the highest guest rating here at 4.5. The $1,260 hotel cost buys a boutique-style stay, which may suit a second visit where the hotel is part of the experience. Even so, it uses well under half of your $6,000 budget.",
             "vibe_fit": 1.0,
             "transport": {
               "mode": "none",
@@ -696,7 +740,7 @@
               "name": "Tokyo",
               "country": "Japan"
             },
-            "why": "This is a middle-ground choice at about $1,946 in total, with $966 for the Tokyo Old Town Hotel plus $980 for daily spending. It's only 3 stars, but its 4.3 rating is close to the 4-star option, and it has a gym. It's a good value pick for a well-reviewed stay at a moderate price.",
+            "why": "This is a middle-ground choice at $1,946 in total, with $966 for the 3-star Tokyo Old Town Hotel. It has a strong 4.3 rating for its price and includes a gym. It costs about $233 more than option 1 but is better rated, and it is about $295 cheaper than option 2.",
             "vibe_fit": 1.0,
             "transport": {
               "mode": "none",
@@ -744,20 +788,22 @@
         },
         "assumptions": [
           "Read '8 days' as 7 nights.",
-          "Took November to mean November 2027, the next future occurrence, since today is 2026-12-02.",
-          "Treated the $6,000 as a firm total for both travellers, covering everything except flights.",
-          "Origin was not given, so it is left blank and will need to be asked.",
-          "Having visited Tokyo before may mean they want fresh neighbourhoods or less obvious sights, but no specific vibe was stated, so none was added.",
-          "No clear priorities were stated, so the default objective weights were used.",
+          "Took November to mean November 2027, the next future occurrence, since November 2026 has already passed.",
+          "Treated the $6,000 budget as a firm limit for the whole group of two, covering everything except flights.",
+          "Origin was not given and is left blank; the user will need to be asked.",
+          "Since you've been to Tokyo before, assumed you may prefer things beyond the first-time highlights. This is only a soft preference, not a requirement.",
+          "Labelled the trip a 'city break'.",
+          "Used the default priority weights because there was no strong signal about price, comfort or travel time.",
           "No exact dates given, so I priced Nov 13 to Nov 20, 2027."
         ],
         "caveats": [
           "Flights aren't included: your budget excludes them and no departure city was given.",
-          "All prices are estimates based on mock data, so real hotel rates and costs will differ.",
-          "The $980 daily-spending estimate covers the whole trip for two people (about $140 a day), which is lean for Tokyo, so plan on spending more on food, transit and activities.",
-          "All three options come in far below your $6,000, leaving roughly $3,700 to $4,300 spare, so you could choose a more upscale hotel or budget more freely for experiences.",
-          "Mid-November in Tokyo is usually cool and dry, often around 10\u201317\u00b0C (50\u201363\u00b0F), and autumn leaves typically start turning around then, so pack layers.",
-          "Because you've been before, these options aren't tailored to new neighbourhoods or less-visited sights, so tell us your interests if you'd like suggestions that suit a repeat visit."
+          "All prices are estimates based on mock data, so real hotel rates and costs may differ.",
+          "The $980 spending estimate works out to roughly $140 a day for two people in Tokyo, which may be low, so plan for real daily costs to be higher.",
+          "All three options come in far under your $6,000 budget, so you could afford a pricier hotel or more experiences than shown here.",
+          "None of these hotels is matched to activities for repeat visitors, so you will need to plan off-the-beaten-path areas or day trips yourself.",
+          "Mid-November in Tokyo is usually cool and mostly dry, often around 10\u201317\u00b0C, and autumn leaves are often near their peak, so pack layers.",
+          "Some hotel amenities, such as 'family friendly', may not matter much for two adults."
         ],
         "sources": []
       }
@@ -768,7 +814,7 @@
       "request": "Cheap.",
       "expected": "needs_clarification",
       "got": "needs_clarification",
-      "latency_s": 4.7,
+      "latency_s": 5.3,
       "scores": {
         "behavior": 1.0,
         "constraints": null,
@@ -782,6 +828,7 @@
         "questions": [
           "Where will you be leaving from? A city or airport is fine.",
           "Roughly when do you want to go? A month is enough.",
+          "How many people are going? If any are kids, what are their ages?",
           "What kind of trip are you after: beach, city break, nature, food, something else?"
         ],
         "understood": {
@@ -814,18 +861,18 @@
       "request": "Anniversary trip in May from Boston, somewhere romantic and not too touristy. We hated Santorini. Budget flexible but flag if it's blowing past $4k.",
       "expected": "ok",
       "got": "ok",
-      "latency_s": 24.2,
+      "latency_s": 21.6,
       "scores": {
         "behavior": 1.0,
         "constraints": 1.0,
         "grounding": 1.0,
-        "judge": 0.75
+        "judge": 0.5
       },
       "failures": [],
-      "judge_reason": "All three options are romantic, non-Santorini Portuguese destinations suited to May with a reasonable budget flag, though Porto and Algarve are somewhat generic picks and the Algarve resort's family-friendly listing and Lisbon's over-$4k total weaken fit.",
+      "judge_reason": "Portugal options fit the romantic, less-touristy May request and the budget check is handled, but Porto has no rationale, the Algarve hotel is labelled family-friendly, and the Lisbon pick says Sintra while booking a central Lisbon hotel.",
       "response": {
         "status": "ok",
-        "request_summary": "You want a romantic, not-too-touristy 5-night anniversary trip for two from Boston in May 2027 (Santorini excluded), with a flag if costs go past $4,000.",
+        "request_summary": "You want a romantic, not-too-touristy 5-night anniversary trip for two from Boston in May 2027, anywhere but Santorini, with a flag if the total goes past $4,000.",
         "dates": {
           "start": "2027-05-15",
           "end": "2027-05-20",
@@ -839,8 +886,8 @@
               "name": "Porto",
               "country": "Portugal"
             },
-            "why": "Porto is a romantic, lower-key city with Douro River sunsets and port wine cellars, and May is a lovely time to visit. The total is $3,449, made up of a 1-stop round-trip flight ($1,303), the 5-star Porto Palms Hotel ($1,646, rated 4.5) and an estimated $500 in daily spending. The hotel's pool, spa and included breakfast make it an easy, relaxing anniversary base.",
-            "vibe_fit": 0.92,
+            "why": "",
+            "vibe_fit": 0.9,
             "transport": {
               "mode": "flight",
               "description": "Round-trip flight BOS to OPO, 1 stop",
@@ -871,58 +918,12 @@
               "total_usd": 3448.77
             },
             "budget_status": "within",
-            "score": 0.8417,
+            "score": 0.8216,
             "score_breakdown": {
-              "price": 0.565,
+              "price": 0.621,
               "comfort": 0.929,
-              "vibe_fit": 0.92,
+              "vibe_fit": 0.9,
               "travel_time": 0.742
-            }
-          },
-          {
-            "destination": {
-              "id": "lisbon",
-              "name": "Lisbon",
-              "country": "Portugal"
-            },
-            "why": "This option offers fairytale palaces and quiet gardens in nearby Sintra, plus the only nonstop flight from Boston ($1,619), so you lose less time travelling. The 5-star Lisbon Central Hotel is the highest-rated stay here (4.7), with a pool, spa and included breakfast, at $2,231. It is the priciest choice at $4,450 total, including $600 in estimated daily spending.",
-            "vibe_fit": 0.82,
-            "transport": {
-              "mode": "flight",
-              "description": "Round-trip flight BOS to LIS, nonstop",
-              "stops": 0,
-              "hours_each_way": 6.9,
-              "total_usd": 1619.21
-            },
-            "hotel": {
-              "name": "Lisbon Central Hotel",
-              "stars": 5,
-              "rating": 4.7,
-              "amenities": [
-                "pool",
-                "spa",
-                "gym",
-                "breakfast_included"
-              ],
-              "avg_nightly_usd": 446.21,
-              "nights": 5,
-              "rooms": 1,
-              "total_usd": 2231.04
-            },
-            "cost": {
-              "transport_usd": 1619.21,
-              "hotel_usd": 2231.04,
-              "transport_plus_hotel_usd": 3850.25,
-              "est_daily_spend_usd": 600.0,
-              "total_usd": 4450.25
-            },
-            "budget_status": "within",
-            "score": 0.8053,
-            "score_breakdown": {
-              "price": 0.433,
-              "comfort": 0.964,
-              "vibe_fit": 0.82,
-              "travel_time": 1.0
             }
           },
           {
@@ -931,8 +932,8 @@
               "name": "Algarve (Faro)",
               "country": "Portugal"
             },
-            "why": "The Algarve in May comes before peak season, so you get quieter beaches and coastal dining for a relaxed, romantic trip. It is the best value at $2,989 total: a 1-stop flight ($1,312), the 5-star Algarve Central Resort ($1,201, rated 4.6) and $475 in estimated daily spending. The resort is the only option with beach access, along with a pool and spa.",
-            "vibe_fit": 0.78,
+            "why": "May is before peak season, so you get quiet coastal romance with hidden beaches and food spots near Faro. It pairs easily with Lisbon or Porto and should come in under $4k.",
+            "vibe_fit": 0.72,
             "transport": {
               "mode": "flight",
               "description": "Round-trip flight BOS to FAO, 1 stop",
@@ -965,45 +966,81 @@
               "total_usd": 2988.61
             },
             "budget_status": "within",
-            "score": 0.7863,
+            "score": 0.7644,
             "score_breakdown": {
-              "price": 0.663,
+              "price": 0.717,
               "comfort": 0.901,
-              "vibe_fit": 0.78,
+              "vibe_fit": 0.72,
               "travel_time": 0.719
+            }
+          },
+          {
+            "destination": {
+              "id": "lisbon",
+              "name": "Lisbon",
+              "country": "Portugal"
+            },
+            "why": "Hidden-gem couples lists highlight Sintra, a train ride from Lisbon, for its fairytale palaces and quiet gardens. Staying in a Sintra villa instead of central Lisbon avoids most of the crowds, and there's a direct flight from Boston, so it should stay under $4k.",
+            "vibe_fit": 0.8,
+            "transport": {
+              "mode": "flight",
+              "description": "Round-trip flight BOS to LIS, nonstop",
+              "stops": 0,
+              "hours_each_way": 6.9,
+              "total_usd": 1619.21
+            },
+            "hotel": {
+              "name": "Lisbon Palms Hotel",
+              "stars": 4,
+              "rating": 4.5,
+              "amenities": [
+                "spa",
+                "gym"
+              ],
+              "avg_nightly_usd": 226.19,
+              "nights": 5,
+              "rooms": 1,
+              "total_usd": 1130.97
+            },
+            "cost": {
+              "transport_usd": 1619.21,
+              "hotel_usd": 1130.97,
+              "transport_plus_hotel_usd": 2750.18,
+              "est_daily_spend_usd": 600.0,
+              "total_usd": 3350.18
+            },
+            "budget_status": "within",
+            "score": 0.7545,
+            "score_breakdown": {
+              "price": 0.639,
+              "comfort": 0.699,
+              "vibe_fit": 0.8,
+              "travel_time": 1.0
             }
           }
         ],
         "budget_check": {
           "limit_usd": 4000.0,
-          "scope": "transport_and_hotel",
+          "scope": "all_in",
           "strictness": "flag_if_over",
-          "compared_amount": "transport_plus_hotel",
+          "compared_amount": "total",
           "all_options_within": true
         },
         "assumptions": [
-          "Read 'anniversary trip' as 2 adults travelling.",
-          "Read 'in May' as May 2027, the next future May; no exact dates or trip length were given.",
-          "Treated $4k as a flexible total for transport and hotel for both travellers, flagged if exceeded, since it was not described as all-in or per person.",
+          "Read 'anniversary trip' as 2 adults with no children.",
+          "Read 'May' as May 2027, the next future occurrence.",
+          "Treated the $4k as an all-in total for both travellers (flights, hotel, food and activities) with flag-if-over strictness, since the user said the budget is flexible.",
+          "Trip length was not stated, so nights is left unset.",
           "Excluded Santorini because the user said they hated it.",
-          "Weighted vibe fit highest because of the romantic, not-touristy request. Gave comfort a modest bump for an anniversary and lowered price weight because the budget is flexible.",
+          "Weighted vibe fit highest because of the romantic, not-touristy request; nudged comfort up slightly for an anniversary and price down slightly because the budget is flexible.",
           "No trip length given, so I planned 5 nights.",
           "No exact dates given, so I priced May 15 to May 20, 2027."
         ],
-        "caveats": [
-          "Prices are estimates from mock data, so real fares and hotel rates may differ when you book.",
-          "Lisbon's $4,450 total is over your $4,000 flag, although its flight and hotel alone ($3,850) come in just under.",
-          "The Lisbon option books a hotel in central Lisbon, not in Sintra, so you would take day trips to Sintra rather than stay in its quieter setting.",
-          "The Algarve resort is listed as family-friendly, so expect some children around even though it is also marked as boutique.",
-          "The estimated daily spending in each total looks like it covers a single amount, not every day of the trip, so your real spending on food and activities over 5 nights could be much higher.",
-          "May is usually mild and sunny across Portugal, but the Atlantic is still cool for swimming in the Algarve and Porto can get some rain.",
-          "The dates (May 15 to 20, 2027) and the 5-night length are placeholders, so prices will change if you pick different dates."
-        ],
+        "caveats": [],
         "sources": [
           "https://www.ourescapeclause.com/most-romantic-cities-in-europe/",
           "https://www.queensmith.co.uk/journal/europes-best-hidden-gem-proposal-destinations",
           "https://thelandofwanderlust.com/hidden-gems-in-europe-for-couples-romantic/",
-          "https://aviator.indus.travel/romantic-getaways-europe/",
           "https://www.redfedoradiary.com/romantic-cities-europe/",
           "https://www.greecetravelsecrets.com/santorini-alternatives/",
           "https://www.flytographer.com/blog/non-touristy-romantic-getaways/"
@@ -1016,7 +1053,7 @@
       "request": "Family of 4 (kids 6 and 9) from Chicago, warm weather over spring break, ~$5k all-in. Need a place with a pool.",
       "expected": "ok",
       "got": "ok",
-      "latency_s": 67.6,
+      "latency_s": 28.1,
       "scores": {
         "behavior": 1.0,
         "constraints": 1.0,
@@ -1024,10 +1061,10 @@
         "judge": 0.75
       },
       "failures": [],
-      "judge_reason": "All three options are warm-weather destinations with pools within the $5k budget (Miami being slightly over and flagged), and Orlando and Cancun are strong family fits, but the Miami hotel is a weak 3.6-rated option and the Orlando 'vibe' reasoning leans on generic claims like spring break popularity.",
+      "judge_reason": "All three options are warm-weather destinations with pools, fit a family of four within the $5k budget, and the answer flags Cancun's thin margin and Orlando's cooler-day risk, though the Orlando 'vibe' claim and the Cancun-as-best-value framing are a bit generic and the Punta Cana pick is weaker on rating and travel time.",
       "response": {
         "status": "ok",
-        "request_summary": "You want a warm-weather spring break trip from Chicago for 2 adults and 2 kids (ages 6 and 9), at a hotel with a pool, for about $5,000 all-in.",
+        "request_summary": "You asked for a warm spring break getaway from Chicago for a family of four (kids aged 6 and 9), with a hotel pool and a firm all-in budget of about $5,000.",
         "dates": {
           "start": "2027-03-20",
           "end": "2027-03-25",
@@ -1041,8 +1078,8 @@
               "name": "Orlando",
               "country": "USA"
             },
-            "why": "Orlando is the best value here at $4,194 total, leaving about $800 of breathing room under your budget. You get a nonstop flight ($1,846) and the 4-star Orlando Terrace Hotel (rated 4.5) for $1,373, with a pool, spa, gym and family-friendly setup. Highs around 75\u00b0F make it comfortable for kids, and it is famously the top family spring break pick.",
-            "vibe_fit": 0.85,
+            "why": "Orlando is the cheapest option at $4,195 all-in, leaving about $805 of your budget unused, which helps since theme park tickets for four are expensive. You get a short nonstop flight ($1,846) and the highest-rated hotel of the three, the 4-star Orlando Terrace Hotel (rating 4.5, $1,373), with a pool, spa, gym and family-friendly setup. Planning 1\u20132 park days plus pool time fits the budget best.",
+            "vibe_fit": 0.82,
             "transport": {
               "mode": "flight",
               "description": "Round-trip flight ORD to MCO, nonstop",
@@ -1073,11 +1110,11 @@
               "total_usd": 4194.82
             },
             "budget_status": "within",
-            "score": 0.8309,
+            "score": 0.8131,
             "score_breakdown": {
               "price": 0.778,
               "comfort": 0.729,
-              "vibe_fit": 0.85,
+              "vibe_fit": 0.82,
               "travel_time": 1.0
             }
           },
@@ -1087,7 +1124,7 @@
               "name": "Cancun",
               "country": "Mexico"
             },
-            "why": "Cancun is the warmest pick, with March highs in the low to mid 80s\u00b0F, almost no rain and warm sea water for swimming, at $4,929 total. The 3-star Cancun Plaza Resort (rated 4.1, $1,110) has a pool, beach access and is family-friendly. Flights are the priciest of the three at $2,694 nonstop, which uses up most of your budget.",
+            "why": "Cancun offers a nonstop flight and beach plus pool time at the 3-star Cancun Plaza Resort (rating 4.1), which is family-friendly and has beach access. It has the cheapest hotel ($1,110), but the priciest flights ($2,694) bring the total to $4,929, just under your $5,000 limit.",
             "vibe_fit": 0.92,
             "transport": {
               "mode": "flight",
@@ -1118,7 +1155,7 @@
               "total_usd": 4928.51
             },
             "budget_status": "within",
-            "score": 0.7187,
+            "score": 0.718,
             "score_breakdown": {
               "price": 0.663,
               "comfort": 0.412,
@@ -1128,115 +1165,109 @@
           },
           {
             "destination": {
-              "id": "miami",
-              "name": "Miami",
-              "country": "USA"
+              "id": "punta_cana",
+              "name": "Punta Cana",
+              "country": "Dominican Republic"
             },
-            "why": "Miami is one of the warmest US spots in March and is a short nonstop flight from Chicago ($1,868), for $5,040 total. The 3-star Miami Old Town Hotel ($1,747) has a pool, gym and family-friendly features, though its 3.6 rating is the lowest of the three. It has the highest hotel and spending costs, which pushes it just over budget.",
-            "vibe_fit": 0.7,
+            "why": "Punta Cana comes in at $4,419 all-in. It is the only option with breakfast included, at the 3-star Punta Cana Terrace Resort (rating 3.9, $1,128), which has a pool, beach access and family-friendly features. The flight ($2,241) has one stop, so travel days will be longer with the kids, and the hotel has the lowest rating of the three.",
+            "vibe_fit": 0.87,
             "transport": {
               "mode": "flight",
-              "description": "Round-trip flight ORD to MIA, nonstop",
-              "stops": 0,
-              "hours_each_way": 2.9,
-              "total_usd": 1867.67
+              "description": "Round-trip flight ORD to PUJ, 1 stop",
+              "stops": 1,
+              "hours_each_way": 7.0,
+              "total_usd": 2240.65
             },
             "hotel": {
-              "name": "Miami Old Town Hotel",
+              "name": "Punta Cana Terrace Resort",
               "stars": 3,
-              "rating": 3.6,
+              "rating": 3.9,
               "amenities": [
                 "pool",
-                "gym",
-                "family_friendly"
+                "beach_access",
+                "family_friendly",
+                "breakfast_included"
               ],
-              "avg_nightly_usd": 349.42,
+              "avg_nightly_usd": 225.59,
               "nights": 5,
               "rooms": 1,
-              "total_usd": 1747.11
+              "total_usd": 1127.97
             },
             "cost": {
-              "transport_usd": 1867.67,
-              "hotel_usd": 1747.11,
-              "transport_plus_hotel_usd": 3614.78,
-              "est_daily_spend_usd": 1425.0,
-              "total_usd": 5039.78
+              "transport_usd": 2240.65,
+              "hotel_usd": 1127.97,
+              "transport_plus_hotel_usd": 3368.62,
+              "est_daily_spend_usd": 1050.0,
+              "total_usd": 4418.62
             },
-            "budget_status": "over",
-            "score": 0.6478,
+            "budget_status": "within",
+            "score": 0.6665,
             "score_breakdown": {
-              "price": 0.648,
-              "comfort": 0.353,
-              "vibe_fit": 0.7,
-              "travel_time": 0.862,
-              "over_budget_penalty": -0.004
+              "price": 0.739,
+              "comfort": 0.346,
+              "vibe_fit": 0.87,
+              "travel_time": 0.357
             }
           }
         ],
         "budget_check": {
           "limit_usd": 5000.0,
           "scope": "all_in",
-          "strictness": "flag_if_over",
+          "strictness": "hard",
           "compared_amount": "total",
-          "all_options_within": false
+          "all_options_within": true
         },
         "assumptions": [
-          "Read 'family of 4' with two kids as 2 adults and 2 children aged 6 and 9.",
-          "Read 'spring break' as most likely March 2027 (some Chicago schools break in late March or early April), so exact dates and trip length still need confirming.",
-          "Left the number of nights unset because the length of spring break was not stated.",
-          "Read '~$5k all-in' as about $5,000 total for the whole family, covering transport, hotel, food and activities.",
-          "Treated the budget as flexible but flagged if exceeded, because '~' signals an approximate figure.",
-          "Treated the pool as a must-have, per 'Need a place with a pool'.",
-          "Added family-friendly as a preferred amenity because the group includes young children.",
-          "Read Chicago as the departure city; no destination was named, so suggestions are wanted.",
-          "Gave travel time slightly more weight than the default because the group is travelling with young kids.",
+          "Read 'family of 4 (kids 6 and 9)' as 2 adults and 2 children aged 6 and 9.",
+          "Assumed spring break falls in March 2027; exact dates and trip length are unknown.",
+          "Treated '~$5k all-in' as a total budget of $5,000 for the whole family, covering flights, hotel, food and activities, and treated it as firm.",
+          "Treated a pool as a must-have hotel amenity.",
+          "Added family-friendly hotels as a nice-to-have because the group includes children.",
+          "Raised the price weight slightly because a budget was given, and the travel-time weight slightly because young children are travelling.",
           "No trip length given, so I planned 5 nights.",
           "No exact dates given, so I priced Mar 20 to Mar 25, 2027."
         ],
         "caveats": [
-          "All prices are estimates from mock data, so real fares and hotel rates will differ, especially during busy spring break weeks.",
-          "Miami comes in about $40 over your $5,000 budget; nearby Fort Lauderdale budget hotels with pools could bring it under.",
-          "Cancun at $4,929 leaves only about $71 of slack, so any price rise would likely push it over budget.",
-          "In Orlando, the $975 spending estimate may not cover theme park tickets for four, which can quickly strain the budget.",
-          "The ocean near Orlando is not really for swimming in March, so plan on pool time rather than beach swimming there.",
-          "Cancun is an international trip, so all four of you, including the kids, will need valid passports.",
-          "Dates of Mar 20 to Mar 25, 2027 (5 nights) are a guess, so please check your kids' school calendar before booking.",
-          "If you choose Cancun, book kids club spots early for late March."
+          "All prices are estimates based on mock data, so real fares and hotel rates will differ, especially during spring break.",
+          "Cancun at $4,929 leaves only about $71 of room, so any price increase could push it over your firm $5,000 budget.",
+          "In Orlando, the estimated $975 for food and activities may not cover multiple theme park days for four, so park tickets could take up most of the leftover budget.",
+          "Neither the Cancun nor the Punta Cana hotel is listed as all-inclusive (Punta Cana includes only breakfast), so food costs could be higher than at the all-inclusive resorts these cities are known for.",
+          "Mexico and the Dominican Republic require valid passports for everyone, including the children.",
+          "Orlando in March is usually warm but can have cooler days, so swimming weather is more reliable in Cancun and Punta Cana.",
+          "The dates (Mar 20\u201325, 2027) are a guess, so please check them against your kids' actual school spring break."
         ],
         "sources": [
           "https://familyvacationist.com/cheap-all-inclusive-resorts-mexico-caribbean/",
-          "https://familyvacationist.com/best-mexico-all-inclusive-resorts/",
-          "https://familyforadventure.com/post/all-inclusive-family-resorts-mexico-caribbean",
-          "https://upgradedpoints.com/travel/best-spring-break-destinations-for-families/",
-          "https://gowanderly.com/best-us-places-to-travel-with-kids-in-march/",
-          "https://familyvacationist.com/best-places-to-visit-in-march/",
-          "https://greenspicks.com/cheap-all-inclusive-resorts-for-families/",
+          "https://familyvacationist.com/all-inclusive-resorts-where-kids-stay-free/",
+          "https://www.aol.com/articles/kids-stay-free-inclusive-family-080028000.html",
+          "https://bethgraham.com/caribbean-spring-break-destinations/",
           "https://familyadventuresblog.com/2026/04/30/cheapest-all-inclusive-resorts-for-families-in-2026/",
-          "https://www.rd.com/list/affordable-spring-break-destinations/",
-          "https://mommypoppins.com/kids/family-travel/cheap-spring-break-travel-ideas-for-families",
-          "https://www.familyvacationclub.com/top-20-march-vacation-spots-in-the-usa-for-families-warm-beaches-spring-blooms-and-easy-wins/",
-          "https://www.mycommunityhonda.com/22-affordable-spring-break-destinations-2026/"
+          "https://familyvacationist.com/best-places-to-visit-in-march/",
+          "https://familyadventuresblog.com/2026/07/29/best-family-vacation-destinations-for-march/",
+          "https://resident.com/accommodations/2026/02/19/the-18-best-family-friendly-resorts-for-spring-break",
+          "https://www.boatsetter.com/boating-resources/best-beaches-to-visit-in-america-in-march",
+          "https://smalltowntravelguide.com/usa/march-vacation-ideas/"
         ]
       }
     },
     {
       "id": "europe_with_month",
-      "source": "variant: adds month",
-      "request": "Long weekend in Europe in April, flying from SFO. Walkable city, great food, boutique hotel under $300/night.",
+      "source": "variant: adds month and traveller count",
+      "request": "Long weekend in Europe in April for two, flying from SFO. Walkable city, great food, boutique hotel under $300/night.",
       "expected": "ok",
       "got": "ok",
-      "latency_s": 30.7,
+      "latency_s": 57.8,
       "scores": {
         "behavior": 1.0,
         "constraints": 1.0,
         "grounding": 1.0,
-        "judge": 0.75
+        "judge": 0.5
       },
       "failures": [],
-      "judge_reason": "The options are well matched to a walkable, food-focused European trip under $300/night in April, with Lisbon and Porto strong and Barcelona justified, though the Barcelona resort is a weak boutique/walkable fit and Porto's one-stop flight and 3-night length are less ideal.",
+      "judge_reason": "Options are walkable, food-focused cities with April-appropriate weather and hotels mostly under $300/night, but the Porto one has a connection, Lisbon's hotel is weakly rated, Barcelona's 4-star resort is not a boutique fit and is over budget per night in spirit, and a 3-night trip with 11-14 hour flights is a stretch for a long weekend.",
       "response": {
         "status": "ok",
-        "request_summary": "You want a 3-night long weekend in a walkable European city with great food in April, flying from SFO, staying in a boutique hotel under $300 a night.",
+        "request_summary": "You want a 3-night long weekend in a walkable European city with great food in April 2027 for two adults flying from SFO, with a boutique hotel under $300 per night.",
         "dates": {
           "start": "2027-04-16",
           "end": "2027-04-19",
@@ -1250,7 +1281,7 @@
               "name": "Lisbon",
               "country": "Portugal"
             },
-            "why": "Lisbon is compact and walkable, has a booming food scene, and its airport is only 15 minutes from the centre, which helps on a short trip. The nonstop flight costs $2,196, and the boutique Lisbon Royal House (3 stars, rating 3.8, breakfast included) is $383 for the stay, about $128 a night, for a total of $2,939. It has the lowest hotel rating of the three options.",
+            "why": "Lisbon is compact and walkable, and its food scene is described as 'in a golden era,' with a nonstop flight from SFO that saves time on a short trip. Lisbon Royal House (3 stars, rating 3.8) costs $383 for the stay, about $128 per night, and includes breakfast, a pool and a spa. The estimated total is $2,939.",
             "vibe_fit": 0.92,
             "transport": {
               "mode": "flight",
@@ -1283,12 +1314,12 @@
               "total_usd": 2939.03
             },
             "budget_status": "within",
-            "score": 0.7999,
+            "score": 0.7954,
             "score_breakdown": {
               "price": 0.759,
               "comfort": 0.374,
               "vibe_fit": 0.92,
-              "travel_time": 1.0
+              "travel_time": 0.983
             }
           },
           {
@@ -1297,8 +1328,8 @@
               "name": "Porto",
               "country": "Portugal"
             },
-            "why": "Porto is the best value at $2,939 less about $617, a total of $2,322. It has walkable alleyways, Port lodges and taverns, and is quieter than Lisbon. The boutique Porto Central House (3 stars, rating 4.0, breakfast included) is $291 for the stay, about $97 a night, but the $1,731 flight has 1 stop.",
-            "vibe_fit": 0.86,
+            "why": "Porto is the best value at an estimated $2,322 total, with a compact old town of granite alleys, port lodges and taverns that suits a food-focused weekend. Porto Central House (3 stars, rating 4.0) costs $291 for the stay, about $97 per night, with breakfast, a pool and a spa. The trade-off is a 1-stop flight, which uses more of your short trip.",
+            "vibe_fit": 0.84,
             "transport": {
               "mode": "flight",
               "description": "Round-trip flight SFO to OPO, 1 stop",
@@ -1329,12 +1360,12 @@
               "total_usd": 2322.12
             },
             "budget_status": "within",
-            "score": 0.792,
+            "score": 0.7816,
             "score_breakdown": {
               "price": 1.0,
               "comfort": 0.409,
-              "vibe_fit": 0.86,
-              "travel_time": 0.838
+              "vibe_fit": 0.84,
+              "travel_time": 0.824
             }
           },
           {
@@ -1343,8 +1374,8 @@
               "name": "Barcelona",
               "country": "Spain"
             },
-            "why": "Barcelona has a top food reputation and walkable neighbourhoods like El Born, the Gothic Quarter and Eixample, plus a nonstop $2,239 flight. The Barcelona Garden Resort is the only 4-star option (rating 4.0) with a spa and beach access, at $793 for the stay, about $264 a night. That still fits your cap, but at $3,483 total it is the most expensive choice.",
-            "vibe_fit": 0.75,
+            "why": "Barcelona is a top food city for Catalan cooking, markets and tapas, and the Gothic Quarter, El Born and Eixample are easy to explore on foot. You get a nonstop flight and the only 4-star hotel here, Barcelona Garden Resort (rating 4.0), with beach access, a pool and a spa for $793, about $264 per night. It is the priciest option at an estimated $3,482 total.",
+            "vibe_fit": 0.88,
             "transport": {
               "mode": "flight",
               "description": "Round-trip flight SFO to BCN, nonstop",
@@ -1376,12 +1407,12 @@
               "total_usd": 3482.67
             },
             "budget_status": "within",
-            "score": 0.702,
+            "score": 0.7411,
             "score_breakdown": {
               "price": 0.367,
               "comfort": 0.624,
-              "vibe_fit": 0.75,
-              "travel_time": 0.952
+              "vibe_fit": 0.88,
+              "travel_time": 0.936
             }
           }
         ],
@@ -1395,39 +1426,243 @@
         "assumptions": [
           "Read 'long weekend' as 3 nights.",
           "Read 'April' as April 2027, the next future April.",
-          "Treated 'Europe' as a region to suggest destinations within rather than a specific destination, so destinations is left empty.",
-          "Read 'under $300/night' as a firm nightly hotel cap.",
+          "Read 'for two' as 2 adults with no children.",
+          "Read 'under $300/night' as a hard nightly hotel cap of $300 for the room.",
           "Treated 'boutique hotel' as a preference rather than a strict requirement.",
-          "Number of travellers not stated; left adults null.",
-          "Labelled the trip a 'city break' based on 'walkable city'.",
-          "Raised travel_time weight because a long weekend from SFO to Europe makes travel time important.",
-          "Raised vibe_fit weight because of the walkable and great-food requirements.",
-          "No exact dates given, so I priced Apr 16 to Apr 19, 2027.",
-          "Number of travellers not given, so I assumed 2 adults."
+          "Destination is open within Europe; treated as a request for city-break suggestions.",
+          "Raised travel_time weight because it is a long weekend from SFO to Europe, a long-haul trip.",
+          "No exact dates given, so I priced Apr 16 to Apr 19, 2027."
         ],
         "caveats": [
-          "Prices are estimates from mock data and real fares and rates will differ.",
-          "Hotel prices shown are for all 3 nights, so the nightly rates are roughly $128 (Lisbon), $97 (Porto) and $264 (Barcelona), all under your $300 cap.",
-          "Flights make up most of each total, and the flight to Europe is long, so 3 nights leaves limited time on the ground, especially with Porto's 1-stop flight.",
-          "Since no traveller count was given, all prices assume 2 adults.",
-          "Since no exact dates were given, the trip was priced for April 16 to 19, 2027.",
-          "April weather in Portugal and Barcelona is usually mild but can be rainy, so outdoor pools and beach access may not be very useful.",
-          "The Barcelona Garden Resort is tagged boutique but sounds more like a resort, so check that its location suits a walkable, central stay."
+          "All prices are estimates from mock data and may differ from real fares and rates at booking.",
+          "The boutique hotels named in the city descriptions (Memmo Alfama, Rosa Et Al Townhouse, Casa Bonay, Hotel Brummell) are not the hotels priced in these options.",
+          "Barcelona Garden Resort feels more like a resort than a classic city boutique hotel, even though it is tagged boutique, and at about $264 per night it is the closest to your $300 cap.",
+          "Lisbon Royal House has a fairly modest 3.8 guest rating.",
+          "The Porto option has a connection each way, so it takes more travel time on a 3-night trip from SFO.",
+          "With overnight long-haul flights from the US West Coast, jet lag and travel days will take a real bite out of a 3-night stay.",
+          "April weather in Lisbon, Porto and Barcelona is usually mild, but spring showers are common, especially in Porto, so pack a light rain layer."
+        ],
+        "sources": [
+          "https://www.secretescapes.com/magazine/escapist/top-10-european-cities-for-foodies/",
+          "https://www.qantas.com/travelinsider/en/explore/europe/budget-friendly-europe-hotels",
+          "https://bea-adventurous.com/best-places-to-visit-in-europe-in-april/",
+          "https://kylovia.com/best-european-cities-for-a-long-weekend",
+          "https://www.getyourguide.com/explorer/travel-inspiration/top-8-european-foodie-cities/",
+          "https://www.olivemagazine.com/travel/best-european-city-breaks/",
+          "https://hotelslove.com/guides/affordable-boutique-hotels/",
+          "https://www.travelbuzzy.com/best-boutique-hotels-paris-under-300",
+          "https://www.royalcaribbean.com/inspire/best-romantic-cities-in-europe",
+          "https://www.holidayplanning.co.uk/article/best-european-city-breaks-long-weekend/",
+          "https://www.workhardtravelwell.com/cities-for-a-food-weekend-gallery/",
+          "https://wandereroftheworld.co.uk/10-of-the-best-european-city-breaks-for-couples/",
+          "https://www.kayak.co.uk/news/best-city-breaks-for-couples/",
+          "https://www.thestreetfoodguy.com/8-amazing-hotels-for-a-perfect-european-city-break/",
+          "https://snaphappytravel.com/best-cities-to-visit-in-europe-for-food/"
+        ]
+      }
+    },
+    {
+      "id": "europe_total_budget",
+      "source": "user report: plain total budget",
+      "request": "Long weekend in Europe in April for two, flying from SFO. Walkable city, great food, boutique hotel, max $3000.",
+      "expected": "ok",
+      "got": "ok",
+      "latency_s": 52.0,
+      "scores": {
+        "behavior": 1.0,
+        "constraints": 1.0,
+        "grounding": 1.0,
+        "judge": 0.75
+      },
+      "failures": [],
+      "judge_reason": "All three options are walkable European cities with strong food scenes and boutique 3-star hotels within the $3000 cap, though the hotels are modest, the budget is tight, and the response's own caveats show that real totals may exceed the cap once daily spending is counted for the full trip.",
+      "response": {
+        "status": "ok",
+        "request_summary": "You want a 3-night long weekend in a walkable European city with great food and a boutique hotel, for two adults flying from SFO in April 2027, with a hard all-in budget of $3,000.",
+        "dates": {
+          "start": "2027-04-16",
+          "end": "2027-04-19",
+          "nights": 3
+        },
+        "travelers": 2,
+        "options": [
+          {
+            "destination": {
+              "id": "lisbon",
+              "name": "Lisbon",
+              "country": "Portugal"
+            },
+            "why": "Lisbon is a compact, very walkable city with a thriving food scene, and it is a classic pick for couples in spring. This is the only option with a nonstop flight ($2,196), which matters on a short trip. The 3-star Lisbon Royal House (rating 3.8) is tagged boutique and includes breakfast, a pool and a spa, for a total of $2,939, just under your cap.",
+            "vibe_fit": 0.9,
+            "transport": {
+              "mode": "flight",
+              "description": "Round-trip flight SFO to LIS, nonstop",
+              "stops": 0,
+              "hours_each_way": 11.9,
+              "total_usd": 2196.02
+            },
+            "hotel": {
+              "name": "Lisbon Royal House",
+              "stars": 3,
+              "rating": 3.8,
+              "amenities": [
+                "pool",
+                "spa",
+                "family_friendly",
+                "boutique",
+                "breakfast_included"
+              ],
+              "avg_nightly_usd": 127.67,
+              "nights": 3,
+              "rooms": 1,
+              "total_usd": 383.01
+            },
+            "cost": {
+              "transport_usd": 2196.02,
+              "hotel_usd": 383.01,
+              "transport_plus_hotel_usd": 2579.03,
+              "est_daily_spend_usd": 360.0,
+              "total_usd": 2939.03
+            },
+            "budget_status": "within",
+            "score": 0.8029,
+            "score_breakdown": {
+              "price": 0.726,
+              "comfort": 0.374,
+              "vibe_fit": 0.9,
+              "travel_time": 1.0
+            }
+          },
+          {
+            "destination": {
+              "id": "porto",
+              "name": "Porto",
+              "country": "Portugal"
+            },
+            "why": "Porto is a walkable maze of granite alleys, port wine lodges and taverns serving northern Portuguese food, and April is a good time to explore before the summer crowds. It is the cheapest option at $2,322 total, leaving about $678 of breathing room. The flight has 1 stop ($1,731), and the 3-star Porto Central House has the best hotel rating here (4.0), plus breakfast, a pool and a spa.",
+            "vibe_fit": 0.82,
+            "transport": {
+              "mode": "flight",
+              "description": "Round-trip flight SFO to OPO, 1 stop",
+              "stops": 1,
+              "hours_each_way": 14.2,
+              "total_usd": 1731.33
+            },
+            "hotel": {
+              "name": "Porto Central House",
+              "stars": 3,
+              "rating": 4.0,
+              "amenities": [
+                "pool",
+                "spa",
+                "boutique",
+                "breakfast_included"
+              ],
+              "avg_nightly_usd": 96.93,
+              "nights": 3,
+              "rooms": 1,
+              "total_usd": 290.79
+            },
+            "cost": {
+              "transport_usd": 1731.33,
+              "hotel_usd": 290.79,
+              "transport_plus_hotel_usd": 2022.12,
+              "est_daily_spend_usd": 300.0,
+              "total_usd": 2322.12
+            },
+            "budget_status": "within",
+            "score": 0.7895,
+            "score_breakdown": {
+              "price": 0.919,
+              "comfort": 0.409,
+              "vibe_fit": 0.82,
+              "travel_time": 0.838
+            }
+          },
+          {
+            "destination": {
+              "id": "barcelona",
+              "name": "Barcelona",
+              "country": "Spain"
+            },
+            "why": "Barcelona is one of the top food cities, known for its tapas and the Boqueria market, and the old town, El Born and Eixample are easy to explore on foot. The total is $2,783, with a 1-stop flight ($1,870). The 3-star Barcelona Plaza Resort is tagged boutique and has beach access, but its rating is the lowest of the three (3.6) and breakfast is not listed.",
+            "vibe_fit": 0.78,
+            "transport": {
+              "mode": "flight",
+              "description": "Round-trip flight SFO to BCN, 1 stop",
+              "stops": 1,
+              "hours_each_way": 15.0,
+              "total_usd": 1869.68
+            },
+            "hotel": {
+              "name": "Barcelona Plaza Resort",
+              "stars": 3,
+              "rating": 3.6,
+              "amenities": [
+                "beach_access",
+                "boutique"
+              ],
+              "avg_nightly_usd": 154.57,
+              "nights": 3,
+              "rooms": 1,
+              "total_usd": 463.7
+            },
+            "cost": {
+              "transport_usd": 1869.68,
+              "hotel_usd": 463.7,
+              "transport_plus_hotel_usd": 2333.38,
+              "est_daily_spend_usd": 450.0,
+              "total_usd": 2783.38
+            },
+            "budget_status": "within",
+            "score": 0.7167,
+            "score_breakdown": {
+              "price": 0.767,
+              "comfort": 0.353,
+              "vibe_fit": 0.78,
+              "travel_time": 0.793
+            }
+          }
+        ],
+        "budget_check": {
+          "limit_usd": 3000.0,
+          "scope": "all_in",
+          "strictness": "hard",
+          "compared_amount": "total",
+          "all_options_within": true
+        },
+        "assumptions": [
+          "Read 'long weekend' as 3 nights.",
+          "April refers to April 2027, the next upcoming April.",
+          "'For two' means 2 adults and no children.",
+          "'Max $3000' is a hard all-in budget for both travellers (flights, hotel, food and activities).",
+          "'Europe' is a region, not a specific destination, so destinations are left empty for suggestions.",
+          "'Boutique hotel' is treated as a preference rather than a strict requirement.",
+          "Trip type inferred as a city break from 'walkable city'.",
+          "Travel time weighted higher because a long weekend from SFO to Europe is short relative to the flight length.",
+          "No exact dates given, so I priced Apr 16 to Apr 19, 2027."
+        ],
+        "caveats": [
+          "Prices are estimates from mock data, so real fares and hotel rates may differ.",
+          "Each total adds the daily spending estimate only once, so over 3 to 4 days in the city your real food and activity costs will likely be higher.",
+          "If you count daily spending for 3 full days, Lisbon (about $3,659) and Barcelona (about $3,684) would go over your $3,000 hard cap, while Porto (about $2,922) would still fit.",
+          "Lisbon is only $61 under your budget as priced, so any fare increase could push it over.",
+          "Porto and Barcelona need a connection from SFO, which adds travel time to an already short 3-night trip.",
+          "With a 3-night trip and a 9-hour time difference, jet lag may take a real bite out of your time on the ground.",
+          "April weather in Portugal and Spain is usually mild and good for walking, but rain showers are common, so pack a light rain layer.",
+          "All three hotels are 3-star properties tagged as boutique, so they may feel simpler than a high-end boutique hotel."
         ],
         "sources": [
           "https://kylovia.com/best-european-cities-for-a-long-weekend",
-          "https://hotelslove.com/guides/affordable-boutique-hotels/",
-          "https://www.skidaw.app/blog/budget-european-city-breaks",
-          "https://alle.travel/en/budapest/pages/best-places-to-visit-in-april-in-europe",
-          "https://we3travel.com/the-17-most-walkable-european-cities-with-rich-history-and-great-food/",
-          "https://www.vaxvacationaccess.com/the-compass/posts/take-a-stroll-in-these-walkable-european-cities/",
+          "https://theworldlocals.com/discover/best-cities-in-europe-for-a-stylish-weekend-away",
+          "https://living360.uk/7-cheap-city-breaks-april-may-spring-2026-athens-lisbon-gothenberg-bilbao/",
           "https://www.secretescapes.com/magazine/escapist/top-10-european-cities-for-foodies/",
           "https://www.elegantresorts.co.uk/eleganttraveller/story/top-5-best-european-cities-to-visit-in-april",
-          "https://yopki.com/guides/european-city-breaks/",
-          "https://www.hoppa.com/en/discover/infographics/most-walkable-cities-europe",
-          "https://bea-adventurous.com/best-places-to-visit-in-europe-in-april/",
-          "https://www.flightgift.com/blog/europe-in-april/",
-          "https://www.workhardtravelwell.com/cities-for-a-food-weekend-gallery/"
+          "https://we3travel.com/the-17-most-walkable-european-cities-with-rich-history-and-great-food/",
+          "https://www.hostelz.com/articles/cheapest-places-europe-april",
+          "https://sothebysrealty.co.uk/the-journal/best-city-breaks-in-april-europe/",
+          "https://www.roadiscalling.com/where-to-travel-in-europe-in-april/",
+          "https://zestinatote.com/best-places-visit-europe-april/"
         ]
       }
     },
@@ -1437,7 +1672,7 @@
       "request": "Weekend in Reykjavik from JFK in May for two.",
       "expected": "not_covered",
       "got": "not_covered",
-      "latency_s": 5.9,
+      "latency_s": 5.4,
       "scores": {
         "behavior": 1.0,
         "constraints": null,
@@ -1504,7 +1739,7 @@
       "request": "5-star week in Paris in June for two from New York, total budget $500.",
       "expected": "ok",
       "got": "ok",
-      "latency_s": 16.0,
+      "latency_s": 14.5,
       "scores": {
         "behavior": 1.0,
         "constraints": 1.0,
@@ -1512,10 +1747,10 @@
         "judge": 0.25
       },
       "failures": [],
-      "judge_reason": "The options are 5-star Paris hotels in June as requested, but both blow far past the hard $500 budget (about $6,164 and $7,060 for flights plus hotel) and the assistant offers no budget-compliant alternative, though it does honestly flag the overage.",
+      "judge_reason": "The options are 5-star Paris hotels in June as requested, but both totals ($7,494 and $8,390) far exceed the hard $500 budget, and the response's own caveats admit nothing fits, so budget handling is poor, though the vibe and season match is reasonable.",
       "response": {
         "status": "ok",
-        "request_summary": "You asked for a 5-star week in Paris in June for two adults flying from New York, with a firm $500 budget for flights and hotel.",
+        "request_summary": "You asked for a 7-night, 5-star trip to Paris in June 2027 for two adults flying from New York, with a total budget of $500.",
         "dates": {
           "start": "2027-06-12",
           "end": "2027-06-19",
@@ -1529,7 +1764,7 @@
               "name": "Paris",
               "country": "France"
             },
-            "why": "This is the cheaper of the two 5-star stays, at $7,494 in total: $1,436 for round-trip flights from JFK to CDG with 2 stops, $4,729 for 7 nights, and about $1,330 in estimated spending. The Paris Terrace Hotel has the higher guest rating (4.8) and is the only option with a pool, along with a spa and gym.",
+            "why": "This is the lower-priced of the two options at $7,494 total, with a $1,436 round-trip flight from JFK to CDG (2 stops) and $4,729 for the Paris Terrace Hotel. The hotel is 5 stars with a 4.8 rating and has a pool, spa and gym, so it offers the most amenities for less money.",
             "vibe_fit": 1.0,
             "transport": {
               "mode": "flight",
@@ -1560,13 +1795,13 @@
               "total_usd": 7494.45
             },
             "budget_status": "over",
-            "score": -4.7029,
+            "score": -6.0358,
             "score_breakdown": {
               "price": 1.0,
               "comfort": 0.967,
               "vibe_fit": 1.0,
               "travel_time": 0.609,
-              "over_budget_penalty": -5.664
+              "over_budget_penalty": -6.994
             }
           },
           {
@@ -1575,7 +1810,7 @@
               "name": "Paris",
               "country": "France"
             },
-            "why": "This option uses the same 2-stop JFK to CDG flights ($1,436), but you stay at the Paris Plaza Hotel (5 stars, rating 4.7) for $5,624, bringing the total to $8,390. It costs about $896 more than option 1 and has no pool, but it is adults-only and has a spa and gym, which suits a quiet, luxury trip for two.",
+            "why": "This option uses the same $1,436 flight with 2 stops but stays at the Paris Plaza Hotel, a 5-star hotel rated 4.7, for $5,624, bringing the total to $8,390. It has a spa and gym and is adults-only, which may suit a couple wanting a quieter stay, but it has no pool and costs about $896 more than Option 1.",
             "vibe_fit": 1.0,
             "transport": {
               "mode": "flight",
@@ -1606,41 +1841,42 @@
               "total_usd": 8390.07
             },
             "budget_status": "over",
-            "score": -5.6372,
+            "score": -6.9612,
             "score_breakdown": {
-              "price": 0.873,
+              "price": 0.893,
               "comfort": 0.964,
               "vibe_fit": 1.0,
               "travel_time": 0.609,
-              "over_budget_penalty": -6.56
+              "over_budget_penalty": -7.89
             }
           }
         ],
         "budget_check": {
           "limit_usd": 500.0,
-          "scope": "transport_and_hotel",
+          "scope": "all_in",
           "strictness": "hard",
-          "compared_amount": "transport_plus_hotel",
+          "compared_amount": "total",
           "all_options_within": false
         },
         "assumptions": [
-          "Read 'for two' as 2 adults with no children.",
-          "Read 'a week' as 7 nights.",
-          "Read 'June' as June 2027, the next future June; no exact dates were given.",
+          "Read 'week' as 7 nights.",
+          "Read 'for two' as 2 adults and no children.",
+          "Read 'June' as June 2027, the next upcoming June.",
           "Read '5-star' as a minimum hotel rating of 5 stars.",
-          "Read 'total budget $500' as a firm cap on transport plus hotel for both travellers combined.",
-          "A $500 total budget is very likely far too low for return flights from New York to Paris plus 7 nights in a 5-star hotel for two; the budget and the star requirement probably conflict and should be confirmed with the user.",
-          "Treated this as a city break with an emphasis on luxury and comfort.",
+          "Treated the $500 'total budget' as a hard all-in limit for both travellers, covering flights, hotel, food and activities.",
+          "A $500 total is very likely far too low for flights from New York plus a week at a 5-star Paris hotel for two; the user may need to raise the budget or lower the hotel level.",
+          "Did not assume a specific New York airport; any New York-area airport may be used.",
           "No exact dates given, so I priced Jun 12 to Jun 19, 2027."
         ],
         "caveats": [
           "Nothing I found fits your $500 budget, so these are the closest options and they go over.",
-          "Flights and hotel alone come to $6,164 for option 1 and $7,060 for option 2, many times your $500 cap, so a 5-star week in Paris is not realistic at this budget.",
-          "The trip totals also include about $1,330 in estimated spending money, which is outside your $500 budget scope.",
-          "Both options use flights with 2 stops each way, so expect long travel days.",
-          "No exact dates were given, so we priced June 12 to June 19, 2027, and prices may differ on other dates.",
-          "June is warm, busy high season in Paris, so expect crowds and higher prices.",
-          "All prices are estimates from mock data and are not live quotes."
+          "Both options are far over your $500 hard budget, by about $6,994 for Option 1 and $7,890 for Option 2, so you would need to raise the budget a lot or drop the 5-star requirement.",
+          "Even the flights alone ($1,436 for two) cost nearly three times your total budget, so no Paris trip from New York is likely to fit $500.",
+          "The estimated daily spending of $1,330 for food and activities is included in both totals and is an assumption, not a fixed cost.",
+          "Both flights have 2 stops each way, which means longer travel days than a nonstop flight.",
+          "Dates were assumed as June 12 to 19, 2027, since no exact dates were given, and prices may change for other dates.",
+          "June is a busy, warm season in Paris, so expect crowds and higher prices, and book early.",
+          "All prices are estimates from mock data and are not real quotes."
         ],
         "sources": []
       }
@@ -1651,18 +1887,18 @@
       "request": "Nonstop flights only. 4 nights in Miami from Boston in January for 2, no budget limit.",
       "expected": "ok",
       "got": "ok",
-      "latency_s": 15.1,
+      "latency_s": 13.6,
       "scores": {
         "behavior": 1.0,
         "constraints": 1.0,
         "grounding": 1.0,
-        "judge": 1.0
+        "judge": 0.75
       },
       "failures": [],
-      "judge_reason": "All three options are nonstop BOS to MIA flights for 2 in January over 4 nights in Miami, with no budget constraint respected through upscale and mid-tier resort choices, and the caveats address the beach and season context well.",
+      "judge_reason": "All three options are nonstop BOS-MIA flights for 4 nights in Miami in January with no budget cap, matching the request well, though the options are all Miami hotels with near-identical framing and the first option's 'vibe_fit' and family-friendly emphasis are only loosely tied to a couple's trip.",
       "response": {
         "status": "ok",
-        "request_summary": "You asked for a 4-night Miami trip from Boston in January for 2 adults, on nonstop flights only and with no budget limit.",
+        "request_summary": "You asked for a 4-night Miami trip from Boston in January for 2 adults, with nonstop flights only and no budget limit.",
         "dates": {
           "start": "2027-01-16",
           "end": "2027-01-20",
@@ -1676,7 +1912,7 @@
               "name": "Miami",
               "country": "USA"
             },
-            "why": "This is the top-rated hotel of the three: Miami Royal Hotel is 5 stars with a 4.7 guest rating, and it includes breakfast along with a pool, spa and gym. With the $775 round-trip nonstop flight and the $3,143 hotel, the total comes to about $4,678.",
+            "why": "This option pairs a nonstop round-trip flight ($775) with the Miami Royal Hotel, a 5-star hotel with the highest guest rating of the three (4.7) at $3,143 for the stay. It is the only option that includes breakfast, and it also has a pool, spa and gym, for a total of $4,678.",
             "vibe_fit": 1.0,
             "transport": {
               "mode": "flight",
@@ -1723,7 +1959,7 @@
               "name": "Miami",
               "country": "USA"
             },
-            "why": "Miami Garden Resort is also 5 stars (rating 4.5), and its big plus is beach access, along with a pool, spa and gym. It uses the same $775 nonstop flight, and the hotel costs $3,229, for a total of about $4,763, the highest of the three.",
+            "why": "This option uses the same nonstop flight ($775) but stays at the Miami Garden Resort, a 5-star resort rated 4.5 that offers beach access along with a pool, spa and gym. At $3,229 for the hotel and $4,763 in total, it is the most expensive option, so it suits you if beach access at a 5-star resort matters most.",
             "vibe_fit": 1.0,
             "transport": {
               "mode": "flight",
@@ -1769,7 +2005,7 @@
               "name": "Miami",
               "country": "USA"
             },
-            "why": "Miami Grand Resort is the best value: it is a 4-star hotel with a strong 4.6 rating and still offers beach access, a pool, spa and gym. The hotel costs $1,447, which brings the total to about $2,982, roughly $1,700 less than the other two options with the same $775 nonstop flight.",
+            "why": "This option has the same nonstop flight ($775) with the 4-star Miami Grand Resort, which is rated 4.6 and costs only $1,447 for the stay. It includes beach access, a pool, spa and gym for a total of $2,982, about $1,700 less than the other two options.",
             "vibe_fit": 1.0,
             "transport": {
               "mode": "flight",
@@ -1813,20 +2049,19 @@
         ],
         "budget_check": null,
         "assumptions": [
+          "Read 'January' as January 2027, the next upcoming January.",
           "Read 'for 2' as 2 adults with no children.",
-          "January refers to January 2027, the next upcoming January.",
-          "'No budget limit' means no budget constraint, so budget is left null and the price weight is lowered.",
-          "'Nonstop flights only' means max_stops = 0, and the travel_time weight is raised.",
-          "Labelled the trip a city break since the request names only Miami and gives no other trip type.",
+          "Read 'no budget limit' as no budget constraint and lowered the price weight.",
+          "Read 'nonstop flights only' as max 0 stops and raised the travel_time weight.",
+          "No trip type, vibe or hotel preferences were stated, so those were left empty.",
           "No exact dates given, so I priced Jan 16 to Jan 20, 2027."
         ],
         "caveats": [
-          "All prices are estimates based on mock data, so real fares and hotel rates will differ.",
-          "No exact dates were given, so the trip was priced for January 16 to 20, 2027, and other dates may cost more or less.",
-          "Each total includes about $760 in estimated spending money for food and activities, and your actual spending may vary.",
-          "Option 1 does not list beach access, so if being on the beach matters to you, options 2 or 3 may suit you better.",
-          "January is Miami's dry season with warm days, but cool fronts can bring some chilly evenings and cooler ocean water.",
-          "January is peak season in Miami, so book early to lock in nonstop flights and hotel availability."
+          "All prices are estimates from mock data, so real fares and hotel rates may differ when you book.",
+          "The dates Jan 16 to Jan 20, 2027 are a guess because no exact dates were given, and prices may change if you pick other dates.",
+          "Each total includes about $760 in estimated spending for food and activities, and your actual spending may be higher or lower.",
+          "Option 1 does not list beach access, so check its location if you want to walk to the beach.",
+          "January is a busy, popular season in Miami with mild, mostly dry weather, but cooler days near 60\u00b0F can happen, so pack a light layer."
         ],
         "sources": []
       }
@@ -1838,7 +2073,7 @@
       "shortlist_size": 3,
       "strategy": "best_per_destination",
       "distinct_cities": 3,
-      "mean_score": 0.539,
+      "mean_score": 0.263,
       "mean_total_usd": 4092,
       "same_picks_as_other": 3
     },
@@ -1847,7 +2082,7 @@
       "shortlist_size": 3,
       "strategy": "top10_diverse",
       "distinct_cities": 3,
-      "mean_score": 0.539,
+      "mean_score": 0.263,
       "mean_total_usd": 4092,
       "same_picks_as_other": 3
     },
@@ -1856,7 +2091,7 @@
       "shortlist_size": 5,
       "strategy": "best_per_destination",
       "distinct_cities": 3,
-      "mean_score": 0.535,
+      "mean_score": 0.256,
       "mean_total_usd": 4092,
       "same_picks_as_other": 3
     },
@@ -1865,88 +2100,88 @@
       "shortlist_size": 5,
       "strategy": "top10_diverse",
       "distinct_cities": 3,
-      "mean_score": 0.535,
+      "mean_score": 0.256,
       "mean_total_usd": 4092,
       "same_picks_as_other": 3
     },
     {
-      "case": "lisbon_nearby",
+      "case": "lisbon_nearby_with_count",
       "shortlist_size": 3,
       "strategy": "best_per_destination",
       "distinct_cities": 3,
-      "mean_score": 0.774,
-      "mean_total_usd": 1538,
-      "same_picks_as_other": 2
+      "mean_score": 0.744,
+      "mean_total_usd": 1602,
+      "same_picks_as_other": 3
     },
     {
-      "case": "lisbon_nearby",
+      "case": "lisbon_nearby_with_count",
       "shortlist_size": 3,
       "strategy": "top10_diverse",
-      "distinct_cities": 2,
-      "mean_score": 0.799,
-      "mean_total_usd": 1511,
-      "same_picks_as_other": 2
+      "distinct_cities": 3,
+      "mean_score": 0.744,
+      "mean_total_usd": 1602,
+      "same_picks_as_other": 3
     },
     {
-      "case": "lisbon_nearby",
+      "case": "lisbon_nearby_with_count",
       "shortlist_size": 5,
       "strategy": "best_per_destination",
       "distinct_cities": 3,
-      "mean_score": 0.779,
-      "mean_total_usd": 1538,
-      "same_picks_as_other": 2
+      "mean_score": 0.756,
+      "mean_total_usd": 1581,
+      "same_picks_as_other": 3
     },
     {
-      "case": "lisbon_nearby",
+      "case": "lisbon_nearby_with_count",
       "shortlist_size": 5,
       "strategy": "top10_diverse",
-      "distinct_cities": 2,
-      "mean_score": 0.805,
-      "mean_total_usd": 1511,
-      "same_picks_as_other": 2
-    },
-    {
-      "case": "anniversary_with_origin",
-      "shortlist_size": 3,
-      "strategy": "best_per_destination",
       "distinct_cities": 3,
-      "mean_score": 0.787,
-      "mean_total_usd": 3770,
-      "same_picks_as_other": 2
-    },
-    {
-      "case": "anniversary_with_origin",
-      "shortlist_size": 3,
-      "strategy": "top10_diverse",
-      "distinct_cities": 2,
-      "mean_score": 0.823,
-      "mean_total_usd": 3876,
-      "same_picks_as_other": 2
-    },
-    {
-      "case": "anniversary_with_origin",
-      "shortlist_size": 5,
-      "strategy": "best_per_destination",
-      "distinct_cities": 3,
-      "mean_score": 0.811,
-      "mean_total_usd": 3629,
+      "mean_score": 0.756,
+      "mean_total_usd": 1581,
       "same_picks_as_other": 3
     },
     {
       "case": "anniversary_with_origin",
+      "shortlist_size": 3,
+      "strategy": "best_per_destination",
+      "distinct_cities": 3,
+      "mean_score": 0.759,
+      "mean_total_usd": 3301,
+      "same_picks_as_other": 1
+    },
+    {
+      "case": "anniversary_with_origin",
+      "shortlist_size": 3,
+      "strategy": "top10_diverse",
+      "distinct_cities": 1,
+      "mean_score": 0.803,
+      "mean_total_usd": 3338,
+      "same_picks_as_other": 1
+    },
+    {
+      "case": "anniversary_with_origin",
+      "shortlist_size": 5,
+      "strategy": "best_per_destination",
+      "distinct_cities": 3,
+      "mean_score": 0.78,
+      "mean_total_usd": 3263,
+      "same_picks_as_other": 2
+    },
+    {
+      "case": "anniversary_with_origin",
       "shortlist_size": 5,
       "strategy": "top10_diverse",
-      "distinct_cities": 3,
-      "mean_score": 0.811,
-      "mean_total_usd": 3629,
-      "same_picks_as_other": 3
+      "distinct_cities": 2,
+      "mean_score": 0.796,
+      "mean_total_usd": 3389,
+      "same_picks_as_other": 2
     },
     {
       "case": "family_with_origin",
       "shortlist_size": 3,
       "strategy": "best_per_destination",
       "distinct_cities": 3,
-      "mean_score": 0.708,
+      "mean_score": 0.704,
       "mean_total_usd": 4650,
       "same_picks_as_other": 2
     },
@@ -1955,62 +2190,98 @@
       "shortlist_size": 3,
       "strategy": "top10_diverse",
       "distinct_cities": 2,
-      "mean_score": 0.773,
-      "mean_total_usd": 4264,
-      "same_picks_as_other": 2
-    },
-    {
-      "case": "family_with_origin",
-      "shortlist_size": 5,
-      "strategy": "best_per_destination",
-      "distinct_cities": 3,
-      "mean_score": 0.732,
-      "mean_total_usd": 4721,
-      "same_picks_as_other": 2
-    },
-    {
-      "case": "family_with_origin",
-      "shortlist_size": 5,
-      "strategy": "top10_diverse",
-      "distinct_cities": 2,
-      "mean_score": 0.784,
-      "mean_total_usd": 4264,
-      "same_picks_as_other": 2
-    },
-    {
-      "case": "europe_with_month",
-      "shortlist_size": 3,
-      "strategy": "best_per_destination",
-      "distinct_cities": 3,
-      "mean_score": 0.744,
-      "mean_total_usd": 3372,
-      "same_picks_as_other": 2
-    },
-    {
-      "case": "europe_with_month",
-      "shortlist_size": 3,
-      "strategy": "top10_diverse",
-      "distinct_cities": 2,
-      "mean_score": 0.788,
-      "mean_total_usd": 3134,
-      "same_picks_as_other": 2
-    },
-    {
-      "case": "europe_with_month",
-      "shortlist_size": 5,
-      "strategy": "best_per_destination",
-      "distinct_cities": 3,
       "mean_score": 0.765,
-      "mean_total_usd": 2915,
+      "mean_total_usd": 4264,
+      "same_picks_as_other": 2
+    },
+    {
+      "case": "family_with_origin",
+      "shortlist_size": 5,
+      "strategy": "best_per_destination",
+      "distinct_cities": 3,
+      "mean_score": 0.733,
+      "mean_total_usd": 4514,
+      "same_picks_as_other": 2
+    },
+    {
+      "case": "family_with_origin",
+      "shortlist_size": 5,
+      "strategy": "top10_diverse",
+      "distinct_cities": 2,
+      "mean_score": 0.772,
+      "mean_total_usd": 4264,
+      "same_picks_as_other": 2
+    },
+    {
+      "case": "europe_with_month",
+      "shortlist_size": 3,
+      "strategy": "best_per_destination",
+      "distinct_cities": 3,
+      "mean_score": 0.779,
+      "mean_total_usd": 3296,
+      "same_picks_as_other": 2
+    },
+    {
+      "case": "europe_with_month",
+      "shortlist_size": 3,
+      "strategy": "top10_diverse",
+      "distinct_cities": 2,
+      "mean_score": 0.806,
+      "mean_total_usd": 3112,
       "same_picks_as_other": 2
     },
     {
       "case": "europe_with_month",
       "shortlist_size": 5,
+      "strategy": "best_per_destination",
+      "distinct_cities": 3,
+      "mean_score": 0.773,
+      "mean_total_usd": 2915,
+      "same_picks_as_other": 3
+    },
+    {
+      "case": "europe_with_month",
+      "shortlist_size": 5,
+      "strategy": "top10_diverse",
+      "distinct_cities": 3,
+      "mean_score": 0.773,
+      "mean_total_usd": 2915,
+      "same_picks_as_other": 3
+    },
+    {
+      "case": "europe_total_budget",
+      "shortlist_size": 3,
+      "strategy": "best_per_destination",
+      "distinct_cities": 2,
+      "mean_score": 0.806,
+      "mean_total_usd": 2865,
+      "same_picks_as_other": 3
+    },
+    {
+      "case": "europe_total_budget",
+      "shortlist_size": 3,
       "strategy": "top10_diverse",
       "distinct_cities": 2,
-      "mean_score": 0.792,
-      "mean_total_usd": 2835,
+      "mean_score": 0.806,
+      "mean_total_usd": 2865,
+      "same_picks_as_other": 3
+    },
+    {
+      "case": "europe_total_budget",
+      "shortlist_size": 5,
+      "strategy": "best_per_destination",
+      "distinct_cities": 3,
+      "mean_score": 0.77,
+      "mean_total_usd": 2682,
+      "same_picks_as_other": 2
+    },
+    {
+      "case": "europe_total_budget",
+      "shortlist_size": 5,
+      "strategy": "top10_diverse",
+      "distinct_cities": 2,
+      "mean_score": 0.797,
+      "mean_total_usd": 2711,
       "same_picks_as_other": 2
     }
   ]

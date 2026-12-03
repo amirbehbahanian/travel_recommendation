@@ -34,7 +34,7 @@ class HotelChoice(BaseModel):
 class CostBreakdown(BaseModel):
     transport_usd: float
     hotel_usd: float
-    transport_plus_hotel_usd: float = Field(description="What a plain 'under $X' budget is compared with.")
+    transport_plus_hotel_usd: float = Field(description="Bookable cost, without the spending estimate.")
     est_daily_spend_usd: float = Field(description="Rough food/activities estimate, not a quote.")
     total_usd: float
 
@@ -55,7 +55,7 @@ class BudgetCheck(BaseModel):
     limit_usd: float
     scope: str
     strictness: str
-    compared_amount: Literal["transport_plus_hotel", "total", "total_excluding_transport", "hotel_avg_nightly"]
+    compared_amount: Literal["total", "total_excluding_transport", "hotel_avg_nightly"]
     all_options_within: bool
 
 
@@ -65,11 +65,18 @@ class TravelDates(BaseModel):
     nights: int
 
 
+class Party(BaseModel):
+    adults: int
+    child_ages: list[int]
+    summary: str = Field(description="Plain-English statement of who the trip is planned for.")
+
+
 class OkResponse(BaseModel):
     status: Literal["ok"] = "ok"
     request_summary: str
     dates: TravelDates
     travelers: int
+    party: Party
     options: list[TripOption]
     budget_check: BudgetCheck | None
     assumptions: list[str]

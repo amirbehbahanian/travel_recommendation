@@ -26,10 +26,12 @@ def test_every_combination_is_scored(today):
 
 
 def test_hard_budget_filters_combinations(today):
-    budget = Budget(amount_usd=3000, scope="transport_and_hotel", strictness="hard")
-    _, _, result = _ranked(today, budget=budget)
+    budget = Budget(amount_usd=4500, scope="all_in", strictness="hard")
+    _, candidates, result = _ranked(today, budget=budget)
     assert result.ranked and not result.caveats
-    assert all(s.candidate.transport.total_usd + s.candidate.hotel.total_usd <= 3000 for s in result.ranked)
+    assert len(result.ranked) < len(candidates)  # some combinations were filtered out
+    # "within" is judged on the same total the user sees, spending estimate included
+    assert all(s.candidate.total_usd <= 4500 and s.budget_status == "within" for s in result.ranked)
 
 
 def test_impossible_budget_degrades_with_caveat(today):

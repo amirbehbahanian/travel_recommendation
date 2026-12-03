@@ -86,6 +86,9 @@ def score_constraints(case: dict, trace: PipelineTrace) -> Score:
         out.append((bc is not None and abs(bc.limit_usd - b["amount"]) < 1, f"budget read as {bc and bc.limit_usd}, expected {b['amount']}"))
         if bc is not None and "strictness" in b:
             out.append((bc.strictness == b["strictness"], f"budget strictness {bc.strictness} != {b['strictness']}"))
+        if bc is not None and bc.scope == "all_in":  # "within" must agree with the total the user sees
+            bad = [o.destination.name for o in r.options if o.budget_status == "within" and o.cost.total_usd > bc.limit_usd]
+            out.append((not bad, f"marked 'within' but displayed total above ${bc.limit_usd:,.0f}: {bad}"))
         if bc is not None and not bc.all_options_within:
             flagged = any("budget" in cav.lower() for cav in r.caveats)
             out.append((flagged, "options over budget but no caveat mentions the budget"))

@@ -11,7 +11,7 @@
     "source": "assignment",
     "request": "Long weekend in Europe, flying from SFO. Walkable city, great food, boutique hotel under $300/night.",
     "expect_status": "needs_clarification",
-    "checks": {"questions_about": ["timing"]}
+    "checks": {"questions_about": ["timing", "travelers"]}
   },
   {
     "id": "family_no_origin",
@@ -31,8 +31,15 @@
     "id": "lisbon_nearby",
     "source": "assignment",
     "request": "I'll be in Lisbon Oct 10-13 for a wedding. Want to tack on 5 days somewhere nearby. Already have the flight to Lisbon.",
+    "expect_status": "needs_clarification",
+    "checks": {"questions_about": ["travelers"]}
+  },
+  {
+    "id": "lisbon_nearby_with_count",
+    "source": "variant: adds traveller count",
+    "request": "I'll be in Lisbon Oct 10-13 for a wedding with my partner. We want to tack on 5 days somewhere nearby. Already have the flights to Lisbon.",
     "expect_status": "ok",
-    "checks": {"start_date": "2027-10-13", "nights": 5, "near": {"city": "lisbon", "max_km": 1500}, "exclude": ["lisbon"]}
+    "checks": {"start_date": "2027-10-13", "nights": 5, "travelers": 2, "near": {"city": "lisbon", "max_km": 1500}, "exclude": ["lisbon"]}
   },
   {
     "id": "tokyo_excl_flights",
@@ -46,7 +53,7 @@
     "source": "assignment",
     "request": "Cheap.",
     "expect_status": "needs_clarification",
-    "checks": {"questions_about": ["origin", "timing", "trip_kind"]}
+    "checks": {"questions_about": ["origin", "timing", "travelers", "trip_kind"]}
   },
   {
     "id": "anniversary_with_origin",
@@ -64,10 +71,17 @@
   },
   {
     "id": "europe_with_month",
-    "source": "variant: adds month",
-    "request": "Long weekend in Europe in April, flying from SFO. Walkable city, great food, boutique hotel under $300/night.",
+    "source": "variant: adds month and traveller count",
+    "request": "Long weekend in Europe in April for two, flying from SFO. Walkable city, great food, boutique hotel under $300/night.",
     "expect_status": "ok",
-    "checks": {"month": 4, "regions": ["europe"], "max_hotel_nightly": 300}
+    "checks": {"month": 4, "travelers": 2, "regions": ["europe"], "max_hotel_nightly": 300}
+  },
+  {
+    "id": "europe_total_budget",
+    "source": "user report: plain total budget",
+    "request": "Long weekend in Europe in April for two, flying from SFO. Walkable city, great food, boutique hotel, max $3000.",
+    "expect_status": "ok",
+    "checks": {"month": 4, "regions": ["europe"], "budget": {"amount": 3000}}
   },
   {
     "id": "not_covered_city",

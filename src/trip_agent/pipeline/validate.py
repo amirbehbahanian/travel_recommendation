@@ -3,7 +3,8 @@
 Policy (applied the same way to every request):
 - not_covered: any city the user named (origin, destination, "near") is outside the catalog.
 - needs_clarification: missing departure city (when transport must be priced), missing
-  timing (no month or dates), or no idea what kind of trip (no destination and no vibe).
+  timing (no month or dates), missing number of travellers, or no idea what kind of trip
+  (no destination and no vibe).
 - Everything else is inferred, and each inference is listed as an assumption.
 """
 
@@ -19,13 +20,13 @@ from trip_agent.utils.dates import first_weekday_on_or_after, next_future_date, 
 DEFAULT_NIGHTS = 5
 LONG_WEEKEND_NIGHTS = 3
 MAX_NIGHTS = 30
-DEFAULT_ADULTS = 2
 MIN_STARS, MAX_STARS = 3, 5
 SATURDAY, FRIDAY = 5, 4
 
 QUESTIONS = {
     "origin": "Where will you be leaving from? A city or airport is fine.",
     "timing": "Roughly when do you want to go? A month is enough.",
+    "travelers": "How many people are going? If any are kids, what are their ages?",
     "trip_kind": "What kind of trip are you after: beach, city break, nature, food, something else?",
 }
 
@@ -163,6 +164,8 @@ def validate(req: TripRequest, today: date) -> ResolvedTrip | NeedsClarification
     dates = resolve_dates(req, today)
     if dates is None:
         missing.append("timing")
+    if req.adults is None:
+        missing.append("travelers")
     if not destinations and near is None and not (req.trip_type or req.vibe or req.features):
         missing.append("trip_kind")
     if missing:
@@ -174,10 +177,7 @@ def validate(req: TripRequest, today: date) -> ResolvedTrip | NeedsClarification
 
     start, end, date_notes = dates
     assumptions = list(req.assumptions) + sanitize_notes + date_notes
-    adults = req.adults
-    if adults is None:
-        adults = DEFAULT_ADULTS
-        assumptions.append(f"Number of travellers not given, so I assumed {DEFAULT_ADULTS} adults.")
+    adults = req.adults  # not None here: a missing count is asked about above
     return ResolvedTrip(
         request=req,
         origin=origin,

@@ -9,8 +9,8 @@ Amenity = Literal["pool", "beach_access", "spa", "gym", "family_friendly", "adul
 
 class Budget(BaseModel):
     amount_usd: float = Field(description="Total budget in USD for the whole group (or per night if scope is hotel_per_night).")
-    scope: Literal["transport_and_hotel", "all_in", "excluding_flights", "hotel_per_night"] = Field(
-        description="transport_and_hotel = plain total budget; all_in = user said all-in/everything (includes food and activities); "
+    scope: Literal["all_in", "excluding_flights", "hotel_per_night"] = Field(
+        description="all_in = any plain total budget: transport + hotel + estimated food and activities; "
         "excluding_flights = everything but transport; hotel_per_night = nightly hotel cap."
     )
     strictness: Literal["hard", "flag_if_over"] = Field(

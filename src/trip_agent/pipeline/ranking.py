@@ -44,8 +44,6 @@ def compared_amount(c: Candidate, budget: Budget) -> float:
     """The number the budget is compared with, depending on the budget's scope."""
     if budget.scope == "all_in":
         return c.total_usd
-    if budget.scope == "transport_and_hotel":
-        return c.transport.total_usd + c.hotel.total_usd
     if budget.scope == "excluding_flights":
         return c.total_usd - c.transport.total_usd
     return c.hotel.avg_nightly_usd

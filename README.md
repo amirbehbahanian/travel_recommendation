@@ -3,24 +3,60 @@
 A single-turn travel agent. You send one natural-language request; it returns one typed response. That response is either a plan with 3 priced options, the questions it needs answered, a "we don't cover that city" answer, or a clean error.
 
 ```
-$ uv run trip-idea "Relaxing beach week in February under \$2000 for two, leaving from JFK. Want a nice hotel." --pretty
+uv run trip-idea 'Relaxing beach week in February under $2000 for two, leaving from JFK. Want a nice hotel.' --pretty
 ```
 
 ## Quick start (about 3 minutes)
 
 Requires [uv](https://docs.astral.sh/uv/getting-started/installation/). uv installs Python 3.12+ itself if needed.
 
+Install uv:
+
+| Shell | Command |
+|---|---|
+| macOS / Linux (bash, zsh) | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
+| Windows (PowerShell) | `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 \| iex"` |
+
+**macOS / Linux (bash, zsh):**
+
 ```bash
 git clone <repo-url> && cd travel_recommendation
 uv sync                      # installs dependencies
 cp .env.example .env         # then put your ANTHROPIC_API_KEY in .env
-uv run trip-idea "Cheap." --pretty
-uv run trip-idea "Long weekend in Europe in April, flying from SFO. Walkable city, great food, boutique hotel under \$300/night." --pretty
+uv run trip-idea 'Cheap.' --pretty
+uv run trip-idea 'Long weekend in Europe in April, flying from SFO. Walkable city, great food, boutique hotel under $300/night.' --pretty
 ```
 
-- Drop `--pretty` to get the full JSON response.
-- Offline tests (no key needed): `uv run pytest`
-- Evals (needs a key): `uv run python evals/run_evals.py [--judge]`
+**Windows (PowerShell):**
+
+```powershell
+git clone <repo-url>; cd travel_recommendation
+uv sync
+Copy-Item .env.example .env  # then put your ANTHROPIC_API_KEY in .env
+uv run trip-idea 'Cheap.' --pretty
+uv run trip-idea 'Long weekend in Europe in April, flying from SFO. Walkable city, great food, boutique hotel under $300/night.' --pretty
+```
+
+> **Always put the request in single quotes**, as above. In bash, zsh and PowerShell alike, `$2000` inside double quotes is read as a variable and silently removed, so the agent never sees the budget.
+
+**Other commands** (the same in every shell):
+
+| What | Command |
+|---|---|
+| Full JSON instead of the summary | drop `--pretty` |
+| Offline tests (no key needed) | `uv run pytest` |
+| Evals (needs a key) | `uv run python evals/run_evals.py` |
+| Evals with the AI judge | `uv run python evals/run_evals.py --judge` |
+| Only some eval cases | `uv run python evals/run_evals.py --only cheap,beach_jfk` |
+
+**Changing a setting for one run** (for example a cheaper model):
+
+| Shell | Command |
+|---|---|
+| bash / zsh | `CLAUDE_MODEL=claude-sonnet-5-5 uv run trip-idea 'Cheap.' --pretty` |
+| PowerShell | `$env:CLAUDE_MODEL = 'claude-sonnet-5-5'; uv run trip-idea 'Cheap.' --pretty` |
+
+In PowerShell the setting stays for the rest of that window; run `Remove-Item Env:CLAUDE_MODEL` to undo it. You can also put settings in `.env` instead.
 
 ## Provider and configuration
 
@@ -44,6 +80,7 @@ uv run trip-idea "Long weekend in Europe in April, flying from SFO. Walkable cit
 | Key missing | `missing_api_key` (no network call is made) |
 | Key invalid | `auth` |
 | Too many requests | `rate_limited` |
+| Account out of credits | `billing` |
 | No connection | `network` |
 | Unknown model | `model_not_found` |
 | Model refused | `refusal` |
@@ -90,7 +127,7 @@ request
 
 | Status | Contents |
 |---|---|
-| `ok` | `options[3]`, each with destination, why, vibe_fit, transport, hotel, cost breakdown, budget_status and score breakdown; plus `dates`, `travelers`, `budget_check`, `assumptions`, `caveats` and `sources` (URLs from the search) |
+| `ok` | `options[3]`, each with destination, why, vibe_fit, transport, hotel, cost breakdown, budget_status and score breakdown; plus `dates`, `travelers`, `party` (adults, children's ages and a plain-English summary), `budget_check`, `assumptions`, `caveats` and `sources` (URLs from the search) |
 | `needs_clarification` | `questions` and what was `understood` so far |
 | `not_covered` | the `uncovered` city names and a list of covered cities |
 | `error` | `kind` and `message` |
@@ -106,15 +143,17 @@ The rules live in [pipeline/validate.py](src/trip_agent/pipeline/validate.py).
 **`needs_clarification`:** the request is missing one of:
 - the start city, when transport has to be priced. Not needed if the transport is already booked, or if the budget excludes flights and the destination is named.
 - timing: no month or dates at all
+- number of travellers: never assumed. A clear hint counts ("for two", "anniversary", "family of 4 (kids 6 and 9)", "solo"); a bare "I" or "we" does not.
 - any idea of the trip: no destination, and no trip type, vibe or features
 
-Questions come from fixed templates, so `"Cheap."` always gets the same 3 questions.
+Questions come from fixed templates, so `"Cheap."` always gets the same 4 questions.
+
+**Who it's planned for is always stated:** every plan includes `party` (adults, children's ages) and a line such as "Planned for 2 adults and 2 children (ages 6, 9)", so the user can spot a misread count.
 
 **Inferred with a note** in `assumptions`:
-- number of travellers (default 2 adults)
 - trip length (default 5 nights, 3 for a "long weekend")
 - exact dates when only a month is given (around mid-month)
-- budget type: a plain "under $X" is compared with flights + hotel; "all-in" also includes a food & activities estimate
+- budget type: a plain "under $X" is compared with the same total the user sees (flights + hotel + the food & activities estimate). "Excluding flights" and "$/night" budgets are compared with just those parts.
 
 **Amenities:** must-haves ("need a pool") filter out hotels. Wishes ("boutique hotel") only raise the comfort score, so a city isn't dropped for lacking them.
 
@@ -126,9 +165,10 @@ Questions come from fixed templates, so `"Cheap."` always gets the same 3 questi
 
 ## Evals
 
-`uv run python evals/run_evals.py --judge` runs the 13 cases in [evals/cases.json](evals/cases.json):
+`uv run python evals/run_evals.py --judge` runs the 15 cases in [evals/cases.json](evals/cases.json):
 - the 7 example inputs from the assignment
-- 3 copies of those that add the missing piece
+- 4 copies of those that add the missing piece (start city, month, traveller count)
+- 1 case from my own testing: a plain "max $3000" budget, which must be compared with the total shown
 - 3 edge cases: city not covered, impossible budget, nonstop-only
 
 It writes [evals/results/report.md](evals/results/report.md) and `results.json`.
@@ -148,11 +188,13 @@ It runs at shortlist sizes 3 and 5.
 
 ### Latest results
 
-From [report.md](evals/results/report.md): `claude-opus-5-5`, medium effort, 13 cases, 133s wall time with 4 cases in parallel.
+From [report.md](evals/results/report.md): `claude-opus-5-5`, medium effort, 15 cases, 139s wall time with 4 cases in parallel.
 
 | behavior | constraints | grounding | judge |
 |---|---|---|---|
-| 1.00 (13/13) | 1.00 (8/8) | 1.00 (8/8) | 0.62 |
+| 1.00 (15/15) | 1.00 (9/9) | 1.00 (9/9) | 0.53 |
+
+The judge score moves between runs: 0.53 → 0.62 → 0.53 with only small changes. With 9 scored cases and one cheap judge model, treat it as noisy.
 
 **What the eval changed along the way**
 - An earlier run scored constraints 0.97 and judge 0.53. It found:
@@ -163,9 +205,9 @@ From [report.md](evals/results/report.md): `claude-opus-5-5`, medium effort, 13 
   All three are fixed, and the tests cover them.
 - **The judge is the weak dimension, and partly on purpose.** It marks down honest "nothing fits your $500 budget" answers (beach_jfk, contradictory_budget = 0.25) as if they ignored the budget. It isn't calibrated against human labels.
 
-**Strategy experiment.** `top10_diverse` gave **fewer** distinct cities in 4 of 5 cases (2 vs 3): the top 10 fill up with combinations from one city. It scores slightly higher only because it repeats the best city. `best_per_destination` stays the default.
+**Strategy experiment.** At the default shortlist of 5, `top10_diverse` gave **fewer** distinct cities in 3 of 6 cases (2 vs 3) and never more: the top 10 fill up with combinations from one city. It scores slightly higher only because it repeats the best city. `best_per_destination` stays the default.
 
-**Shortlist size.** Pricing 5 cities and returning 3 was more robust than pricing 3: when one city has no matching hotel, there's still a backup. This decided the default of 5.
+**Shortlist size.** Pricing 5 cities and returning 3 is more robust than pricing 3: when one city has nothing that fits (here, the "max $3000" case), there's still a backup. With 3 cities that case returned only 2; with 5 it returned 3. This decided the default of 5.
 
 ## Decision log
 
@@ -183,7 +225,7 @@ From [report.md](evals/results/report.md): `claude-opus-5-5`, medium effort, 13 
 - **The daily-spend estimate is crude:** half the city's 3★ nightly rate per adult per day.
 - **Search quality depends on the web.** The shortlist step only accepts catalog cities and only cites URLs that actually appeared in the search hits, but a weak search still gives weaker picks.
 - **Latency:** 15–70s per planned request on Opus with medium effort; 5–10s when it asks for clarification. Not tuned.
-- **Plain "under $X" budgets exclude the food & activities estimate,** so an option can be "within" budget while its displayed total is above $X. `transport_plus_hotel_usd` shows the compared number, but the judge still found this confusing.
+- **Budgets include the rough food & activities estimate.** This keeps "within budget" consistent with the total shown, but a crude estimate can push a borderline option over. `transport_plus_hotel_usd` shows the bookable part on its own.
 - **No retries beyond the SDK's, no logging/tracing, no async.** Explicitly out of scope.
 - **The judge is a single cheap model** with no calibration set, and it penalizes honest "impossible budget" answers.
 

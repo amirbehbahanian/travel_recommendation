@@ -13,7 +13,7 @@ def render_pretty(r: TripIdeaResponse) -> str:
         lines = [f"[{r.status}] {r.message}"]
         lines += [f"  - {q}" for q in getattr(r, "questions", [])]
         return "\n".join(lines)
-    lines = [r.request_summary, f"{r.dates.start} to {r.dates.end} ({r.dates.nights} nights), {r.travelers} travellers", ""]
+    lines = [r.request_summary, f"{r.dates.start} to {r.dates.end} ({r.dates.nights} nights)", r.party.summary, ""]
     for i, o in enumerate(r.options, 1):
         lines += [
             f"{i}. {o.destination.name}, {o.destination.country}  ~${o.cost.total_usd:,.0f} ({o.budget_status})",

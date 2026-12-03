@@ -71,6 +71,8 @@ def _call(fn, **kwargs):
     except anthropic.RateLimitError:
         raise LLMError("rate_limited", "Rate limited by the Anthropic API. Try again shortly.") from None
     except anthropic.BadRequestError as e:
+        if "credit balance" in str(e.message).lower():
+            raise LLMError("billing", "The Anthropic account is out of credits. Add credits under Plans & Billing.") from None
         raise LLMError("bad_request", f"The API rejected the request: {e.message}") from None
     except anthropic.APIStatusError as e:
         raise LLMError("api_error", f"Anthropic API error {e.status_code}: {e.message}") from None

@@ -43,11 +43,16 @@ def test_out_of_range_stars_are_clamped(today):
     assert options and all(o.candidate.hotel.hotel.stars == 5 for o in options)
 
 
-def test_negative_stops_and_zero_adults_are_ignored(today):
-    trip = validate(make_request(max_stops=-1, adults=0), today)
-    assert trip.request.max_stops is None and trip.adults == 2
+def test_negative_stops_are_ignored(today):
+    trip = validate(make_request(max_stops=-1), today)
+    assert trip.request.max_stops is None
     options, _ = _options(trip)
     assert options and all(o.candidate.transport.total_usd > 0 for o in options)
+
+
+def test_zero_adults_asks_for_traveller_count(today):
+    r = validate(make_request(adults=0), today)
+    assert isinstance(r, NeedsClarificationResponse) and len(r.questions) == 1
 
 
 def test_destination_equal_to_origin_needs_no_transport(today):

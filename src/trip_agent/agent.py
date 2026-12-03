@@ -27,6 +27,7 @@ from trip_agent.schemas.response import (
     HotelChoice,
     NotCoveredResponse,
     OkResponse,
+    Party,
     TravelDates,
     TripIdeaResponse,
     TripOption,
@@ -35,7 +36,6 @@ from trip_agent.tools.mock_travel import load_cities
 
 DEFAULT_SHORTLIST_SIZE = 5  # candidates priced; 3 are returned. Chosen from the eval's strategy experiment.
 COMPARED_LABEL = {
-    "transport_and_hotel": "transport_plus_hotel",
     "all_in": "total",
 "excluding_flights": "total_excluding_transport",
     "hotel_per_night": "hotel_avg_nightly",
@@ -61,6 +61,15 @@ def _no_options(message: str, caveats: list[str]) -> NotCoveredResponse:
         uncovered=[],
         covered_examples=sorted(c.name for c in load_cities().values()),
     )
+
+
+def party_summary(adults: int, child_ages: list[int]) -> str:
+    """'Planned for 2 adults and 2 children (ages 6, 9).'"""
+    text = f"{adults} adult{'s' if adults != 1 else ''}"
+    if child_ages:
+        n = len(child_ages)
+        text += f" and {n} child{'ren' if n != 1 else ''} (age{'s' if n != 1 else ''} {', '.join(map(str, child_ages))})"
+    return f"Planned for {text}."
 
 
 def _to_option(s: ScoredCandidate, why: str) -> TripOption:
@@ -131,6 +140,11 @@ def run_pipeline(
             request_summary=text_parts.request_summary,
             dates=TravelDates(start=trip.start, end=trip.end, nights=trip.nights),
             travelers=trip.travelers,
+            party=Party(
+                adults=trip.adults,
+                child_ages=trip.request.child_ages,
+                summary=party_summary(trip.adults, trip.request.child_ages),
+            ),
             options=[_to_option(s, why_by_number.get(i, s.candidate.pick.why)) for i, s in enumerate(chosen, 1)],
             budget_check=BudgetCheck(
                 limit_usd=budget.amount_usd,
